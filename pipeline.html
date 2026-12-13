@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarFiMax pipeline</title>
+<meta name="claude:search" content="A car sales pipeline tracker for a dealership team. Add deals with buyer, vehicle, price, gross and salesperson, move them through stages from new lead to sold, and see totals, commission and follow-ups due. Deep green header with stage bars and a deal table.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1512);--ink:light-dark(#10201c,#e9f2ee);--mut:light-dark(#5a6b66,#9fb2ab);--g:#00463c;--lime:#e6f5c8;--acc:#ff6f59;--card:light-dark(#f3f7f5,#14211d);--line:light-dark(#dce5e1,#25352f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}
+.w{max-width:1240px;margin:auto;padding:0 16px}
+header{background:var(--g);color:#fff;padding:28px 0 32px}
+header .top{display:flex;gap:12px;align-items:end;flex-wrap:wrap;justify-content:space-between}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:24px;border-top:1px solid #ffffff33;padding-top:16px}
+.kpi b{display:block;font:800 30px "Inter Tight";color:#fff}.kpi span{color:var(--lime);font-size:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:700 15px Inter;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stages{display:flex;flex-direction:column;gap:6px;margin:24px 0}
+.st{display:grid;grid-template-columns:9em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px;cursor:pointer;background:none;border:0;color:inherit;text-align:left;padding:2px 0;font-family:inherit}
+.st i{display:block;height:14px;border-radius:7px;background:var(--g)}.st.on i{background:var(--acc)}.st em{font-style:normal;color:var(--mut);text-align:right}
+:root[data-theme=dark] .st i{background:var(--lime)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input,select,textarea{font:16px Inter;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{padding:10px;min-height:80px;width:100%}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:13px;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover{background:var(--card)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--card);font-size:13px;font-weight:600}
+.due{color:var(--acc);font-weight:700}
+.note{font-size:13px;color:var(--mut);margin:14px 0 40px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(560px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.fg label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px}.fg .full{grid-column:1/-1}
+.fg input,.fg select{width:100%}
+.act{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.act .sp{flex:1}
+.msg{font-size:14px;color:var(--mut);min-height:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.fg{grid-template-columns:1fr}.st{grid-template-columns:7em minmax(0,1fr) 5.5em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="w">
+<div class="top"><div><h1>CarFiMax pipeline</h1><div style="color:var(--lime)">Every deal from first lead to keys in hand.</div></div><button class="btn" id="add">Add deal</button></div>
+<div class="kpi" id="kpi"></div></div></header>
+<main class="w">
+<div class="stages" id="stages"></div>
+<div class="bar"><input id="q" placeholder="Search buyer or vehicle" aria-label="Search"><select id="fRep" aria-label="Salesperson"></select><button class="btn ghost" id="clr">Show all stages</button></div>
+<table class="stack"><thead><tr><th>Buyer</th><th>Vehicle</th><th>Price</th><th>Gross</th><th>Stage</th><th>Rep</th><th>Follow up</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note" id="note"></p>
+</main>
+<dialog id="dlg"><form id="frm" method="dialog">
+<h2 id="dt" style="font-size:26px;margin-bottom:14px">Deal</h2>
+<div class="fg">
+<label>Buyer name<input name="buyer" required></label>
+<label>Salesperson<input name="rep" list="reps"></label>
+<label class="full">Vehicle<input name="vehicle" placeholder="2023 Toyota RAV4 XLE"></label>
+<label>Sale price<input name="price" type="number" inputmode="decimal"></label>
+<label>Front gross<input name="gross" type="number" inputmode="decimal"></label>
+<label>Stage<select name="stage"></select></label>
+<label>Source<select name="source"><option>Website</option><option>Walk in</option><option>Phone</option><option>Referral</option><option>Repeat</option><option>Ad</option></select></label>
+<label>Financing<select name="fin"><option>Lender</option><option>Cash</option><option>Outside lender</option><option>Lease</option></select></label>
+<label>Follow up date<input name="fu" type="date"></label>
+<label>Trade in<input name="trade" placeholder="2017 Honda Civic"></label>
+<label>Sold date<input name="sold" type="date"></label>
+<label class="full">Notes<textarea name="notes" placeholder="Next step, objections, what they care about. No phone numbers, SSNs or account numbers."></textarea></label>
+</div>
+<div class="msg" id="msg"></div>
+<div class="act"><button type="button" class="btn ghost" id="del">Delete</button><span class="sp"></span><button type="button" class="btn ghost" id="cx">Cancel</button><button class="btn" id="sv">Save</button></div>
+</form></dialog>
+<datalist id="reps"></datalist>
+<script type="application/json" id="state">{"rate":25,"deals":[
+{"id":"s1","buyer":"Jordan Ellis","rep":"Brendan","vehicle":"2023 Toyota RAV4 XLE","price":29900,"gross":2400,"stage":"Test drive","source":"Website","fin":"Lender","fu":"2026-12-14","trade":"2016 Honda Civic","sold":"","notes":"Wants payment under $450. Bringing spouse Saturday."},
+{"id":"s2","buyer":"Sam Rivera","rep":"Anthony","vehicle":"2021 Ford F-150 XLT","price":37800,"gross":3100,"stage":"Financing","source":"Referral","fin":"Lender","fu":"2026-12-13","trade":"","sold":"","notes":"Approved, waiting on proof of income."},
+{"id":"s3","buyer":"Taylor Brooks","rep":"Myke","vehicle":"2020 Chevrolet Corvette","price":62900,"gross":5200,"stage":"Sold","source":"Ad","fin":"Cash","fu":"","trade":"","sold":"2026-12-05","notes":"Delivered. Ask for review."},
+{"id":"s4","buyer":"Casey Nguyen","rep":"Brendan","vehicle":"2022 Honda Accord Sport","price":26400,"gross":1800,"stage":"New lead","source":"Website","fin":"Lender","fu":"2026-12-13","trade":"","sold":"","notes":"Came in through the trade-in form."},
+{"id":"s5","buyer":"Morgan Lee","rep":"Anthony","vehicle":"2022 Ford Mustang GT","price":38900,"gross":2900,"stage":"Appointment","source":"Phone","fin":"Lease","fu":"2026-12-16","trade":"2018 Nissan Altima","sold":"","notes":"Coming in Tuesday 5pm."}
+]}</script>
+<script>{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const STAGES=["New lead","Contacted","Appointment","Test drive","Financing","Sold","Lost"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const usd=n=>n?"$"+Math.round(n).toLocaleString():"";
+const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+let S=JSON.parse($("state").textContent),art=null,stF="",edit=null;
+const isSample=S.deals.some(d=>/^s\d/.test(d.id));
+function render(){
+const D=S.deals,mo=today.slice(0,7),open=D.filter(d=>d.stage!="Sold"&&d.stage!="Lost"),sold=D.filter(d=>d.stage=="Sold"&&(d.sold||"").startsWith(mo));
+const g=a=>a.reduce((s,d)=>s+(+d.gross||0),0),r=S.rate/100;
+const due=open.filter(d=>d.fu&&d.fu<=today).length;
+$("kpi").innerHTML=[[D.filter(d=>d.stage!="Lost").length,"total deals"],[open.length+" · "+usd(open.reduce((s,d)=>s+(+d.price||0),0)),"active in pipeline"],[sold.length,"sold this month"],[usd(g(sold))||"$0","gross this month"],[usd(g(sold)*r)||"$0","commission earned ("+S.rate+"% of gross)"],[usd(g(open)*r)||"$0","projected commission"],[due,"follow ups due today"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+const max=Math.max(1,...STAGES.map(s=>D.filter(d=>d.stage==s).length));
+$("stages").innerHTML=STAGES.map(s=>{const n=D.filter(d=>d.stage==s).length;return `<button class="st${stF==s?" on":""}" data-s="${s}"><span>${s}</span><i style="width:${Math.max(2,n/max*100)}%"></i><em>${n} deal${n==1?"":"s"}</em></button>`}).join("");
+const reps=[...new Set(D.map(d=>d.rep).filter(Boolean))].sort(),cur=$("fRep").value;
+$("fRep").innerHTML='<option value="">All reps</option>'+reps.map(x=>`<option${x==cur?" selected":""}>${esc(x)}</option>`).join("");
+$("reps").innerHTML=reps.map(x=>`<option value="${esc(x)}">`).join("");
+const q=$("q").value.toLowerCase(),rep=$("fRep").value;
+const rows=D.filter(d=>(!stF||d.stage==stF)&&(!rep||d.rep==rep)&&(d.buyer+" "+d.vehicle).toLowerCase().includes(q)).sort((a,b)=>(a.fu||"9")<(b.fu||"9")?-1:1);
+$("tb").innerHTML=rows.map(d=>`<tr class="row" data-id="${esc(d.id)}"><td><b>${esc(d.buyer)}</b></td><td>${esc(d.vehicle)}</td><td>${usd(d.price)}</td><td>${usd(d.gross)}</td><td><span class="tag">${esc(d.stage)}</span></td><td>${esc(d.rep)}</td><td class="${d.fu&&d.fu<=today&&d.stage!="Sold"&&d.stage!="Lost"?"due":""}">${esc(d.fu)}</td></tr>`).join("")||'<tr><td colspan="7">No deals match.</td></tr>';
+$("note").textContent=(isSample?"Sample deals shown, delete them once yours are in. ":"")+(art?"Changes save for everyone who opens this page.":"Read only here: changes save only when opened on claude.ai by someone who can edit it.");
+}
+const F=$("frm");F.stage.innerHTML=STAGES.map(s=>`<option>${s}</option>`).join("");
+function openD(d){edit=d||null;F.reset();$("msg").textContent="";$("dt").textContent=d?"Edit deal":"New deal";$("del").style.display=d?"":"none";
+const v=d||{stage:"New lead",fu:today};for(const el of F.elements)if(el.name&&v[el.name]!=null)el.value=v[el.name];$("dlg").showModal()}
+async function save(){if(!art){$("msg").textContent="Can't save in this view.";return false}
+const html=SRC.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+JSON.stringify(S).replace(/</g,"\\u003c")+b);
+try{await art.publish(html);return true}catch(e){$("msg").textContent=/conflict/.test(e)?"Someone else just saved. Reloading.":"Save failed: "+(e.message||e);return false}}
+F.addEventListener("submit",async e=>{e.preventDefault();const o={};for(const el of F.elements)if(el.name)o[el.name]=el.value.trim();
+if(/\d{3}[\s.)-]*\d{3}[\s.-]*\d{4}|@|\d{3}-\d{2}-\d{4}/.test(o.notes)){$("msg").textContent="Keep phone numbers, emails and SSNs out of notes.";return}
+o.price=+o.price||0;o.gross=+o.gross||0;if(o.stage=="Sold"&&!o.sold)o.sold=today;
+if(edit)Object.assign(edit,o);else S.deals.push({id:"d"+Date.now(),...o});
+render();if(await save())$("dlg").close()});
+$("del").addEventListener("click",async()=>{S.deals=S.deals.filter(d=>d!==edit);render();if(await save())$("dlg").close()});
+$("cx").addEventListener("click",()=>$("dlg").close());
+$("add").addEventListener("click",()=>openD());
+$("tb").addEventListener("click",e=>{const r=e.target.closest("tr[data-id]");if(r)openD(S.deals.find(d=>d.id==r.dataset.id))});
+$("stages").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){stF=stF==b.dataset.s?"":b.dataset.s;render()}});
+$("clr").addEventListener("click",()=>{stF="";render()});
+["q","fRep"].forEach(i=>$(i).addEventListener("input",render));
+render();
+(async()=>{try{art=window.claude&&await window.claude.use("artifact")}catch(e){}render()})();
+}</script></body></html>

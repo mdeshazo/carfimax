@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car sales funnel</title>
+<meta name="claude:search" content="A car dealership sales website built as a lead funnel. Visitors browse inventory with filters, get a trade-in estimate, and finish a three step get-approved form. Dark green hero with a drawn sports car, inventory cards, and a sticky call to action.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1512);--ink:light-dark(#10201c,#e9f2ee);--mut:light-dark(#5a6b66,#9fb2ab);--g:#00463c;--lime:#e6f5c8;--acc:#ff6f59;--card:light-dark(#f3f7f5,#14211d);--line:light-dark(#dce5e1,#25352f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",sans-serif;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,42px)}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+nav{background:var(--g);color:#fff}nav .w{display:flex;align-items:center;gap:20px;height:64px}
+nav b{font:800 22px "Inter Tight";flex:1}nav a{color:var(--lime);text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:700 16px Inter;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;border:2px solid var(--lime);color:var(--lime)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--g);color:#fff;padding:48px 0 64px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero p{color:var(--lime);font-size:19px;max-width:34em}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;border-top:1px solid #ffffff33;padding-top:18px}
+.stats div b{display:block;font:800 28px "Inter Tight";color:#fff}.stats div{color:var(--lime);font-size:14px}
+svg.car{width:100%;height:auto}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}}
+section{padding:64px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+select,input{font:16px Inter;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{height:150px;display:grid;place-items:center}
+.card .in{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:20px;margin:0}.price{font:800 26px "Inter Tight";color:var(--g)}
+:root[data-theme=dark] .price{color:var(--lime)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--lime)}}
+.meta{color:var(--mut);font-size:14px}.card .btn{margin-top:auto}
+.band{background:var(--lime);color:#10201c}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
+.box{background:#fff;color:#10201c;border-radius:16px;padding:24px;box-shadow:0 10px 30px #00463c22}
+.box label{display:block;font-weight:600;margin:12px 0 4px}.box input,.box select{width:100%;background:#fff;color:#10201c;border-color:#c9d6d1}
+.est{font:800 40px "Inter Tight";color:var(--g);margin:16px 0 4px}
+.steps{display:flex;gap:8px;margin-bottom:16px}.steps i{flex:1;height:6px;border-radius:3px;background:#c9d6d1}.steps i.on{background:var(--acc)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.why b{font:700 20px "Inter Tight";display:block;margin-bottom:6px}
+footer{background:var(--g);color:var(--lime);padding:36px 0;font-size:14px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--acc);display:none;padding:10px 16px;z-index:9}
+.sticky .btn{width:100%;background:#fff;color:var(--acc)}
+@media(max-width:700px){.sticky{display:block}footer{padding-bottom:90px}}
+.note{font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-4px)}}
+</style></head><body>
+<nav><div class="w"><b>CarFiMax</b><a href="#inventory">Inventory</a><a href="#trade">Trade in</a><a class="btn" href="#approve">Get approved</a></div></nav>
+
+<header class="hero"><div class="w">
+<div><h1>Your next car, approved before you walk in.</h1>
+<p>Pick the car, value your trade, and get financing options in about two minutes. No pressure, no runaround, no surprise fees at the desk.</p>
+<div class="row"><a class="btn" href="#approve">Check my options</a><a class="btn alt" href="#inventory">Browse inventory</a></div>
+<div class="stats"><div><b>180+</b>vehicles in stock</div><div><b>2 min</b>to get options</div><div><b>Soft pull</b>no credit impact</div></div></div>
+<svg class="car" viewBox="0 0 600 300" aria-label="Sports car illustration">
+<ellipse cx="300" cy="262" rx="260" ry="16" fill="#00000044"/>
+<path d="M60 220 Q70 170 150 158 L230 112 Q300 88 380 104 L470 150 Q545 160 552 210 L552 232 L60 232Z" fill="#ff6f59"/>
+<path d="M245 120 Q300 100 370 112 L430 150 L215 150Z" fill="#0b2b26"/>
+<path d="M318 104 L322 150" stroke="#ff6f59" stroke-width="6"/>
+<rect x="510" y="180" width="38" height="12" rx="6" fill="#e6f5c8"/><rect x="62" y="190" width="26" height="10" rx="5" fill="#b8311f"/>
+<path d="M120 200 H520" stroke="#b8311f" stroke-width="3"/>
+<g fill="#111"><circle cx="160" cy="232" r="40"/><circle cx="450" cy="232" r="40"/></g>
+<g fill="#cfd8d4"><circle cx="160" cy="232" r="20"/><circle cx="450" cy="232" r="20"/></g>
+<g fill="#e6f5c8" opacity=".5"><rect x="0" y="60" width="90" height="4"/><rect x="20" y="80" width="60" height="4"/></g>
+</svg></div></header>
+
+<section id="inventory"><div class="w">
+<h2>Pick from what's on the lot today</h2>
+<div class="filters">
+<select id="fType" aria-label="Body type"><option value="">All body types</option><option>SUV</option><option>Sedan</option><option>Truck</option><option>Sports</option></select>
+<select id="fMax" aria-label="Max price"><option value="999999">Any price</option><option value="25000">Under $25k</option><option value="40000">Under $40k</option><option value="60000">Under $60k</option></select>
+<input id="fQ" placeholder="Search make or model" aria-label="Search">
+</div>
+<div class="grid" id="inv"></div>
+<p class="note">Sample inventory shown. Swap in your real listings.</p>
+</div></section>
+
+<section class="band" id="trade"><div class="w two">
+<div><h2>Find out what your trade is worth</h2><p>Enter a few details for a quick ballpark. We confirm the final number with a 15 minute in person look.</p></div>
+<div class="box">
+<label for="tY">Year</label><select id="tY"></select>
+<label for="tM">Miles</label><input id="tM" type="number" inputmode="numeric" value="60000">
+<label for="tC">Condition</label><select id="tC"><option value="1.1">Excellent</option><option value="1" selected>Good</option><option value=".85">Fair</option><option value=".65">Rough</option></select>
+<div class="est" id="tOut">$0</div><div style="font-size:13px">Estimate only. Final offer after inspection.</div>
+</div></div></section>
+
+<section id="approve"><div class="w two">
+<div><h2>Get your financing options</h2><p>Three quick steps. It starts with a soft credit check, so your score isn't touched. A hard pull only happens if you choose to move forward.</p>
+<div class="why" style="margin-top:28px"><div><b>Every credit tier</b>We work with lenders for great credit, rebuilding credit, and first time buyers.</div><div><b>Real numbers</b>You see the payment before you see a salesperson.</div></div></div>
+<form class="box" id="f">
+<div class="steps"><i class="on"></i><i></i><i></i></div>
+<div id="s"></div>
+<div style="display:flex;gap:10px;margin-top:18px"><button type="button" class="btn alt" id="back" style="color:#00463c;border-color:#00463c">Back</button><button class="btn" id="next" style="flex:1">Next</button></div>
+</form></div></section>
+
+<section><div class="w why">
+<div><b>No hidden fees</b>The price you see online is the price on the paperwork, plus tax and title.</div>
+<div><b>Inspected and ready</b>Every car gets a multi point inspection before it hits the lot.</div>
+<div><b>Delivery option</b>Sign online and we'll bring it to your driveway.</div>
+<div><b>Trade on the spot</b>Apply your trade value straight to your down payment.</div>
+</div></section>
+
+<footer><div class="w"><b style="font:800 20px 'Inter Tight';color:#fff">CarFiMax</b>
+<p>All financing is subject to credit approval and lender terms. Payments and rates vary by credit profile, term, down payment, and vehicle. Prices exclude tax, title, license, and dealer documentation fees where applicable. Inventory subject to prior sale.</p></div></footer>
+<div class="sticky"><a class="btn" href="#approve">Check my options in 2 minutes</a></div>
+
+<script>{
+const cars=[["2023 Toyota RAV4 XLE","SUV",29900,"24k mi"],["2022 Honda Accord Sport","Sedan",26400,"31k mi"],["2021 Ford F-150 XLT","Truck",37800,"42k mi"],["2020 Chevrolet Corvette","Sports",62900,"12k mi"],["2023 Hyundai Tucson","SUV",24900,"18k mi"],["2022 Tesla Model 3","Sedan",31500,"27k mi"],["2021 Ram 1500 Big Horn","Truck",35900,"39k mi"],["2022 Ford Mustang GT","Sports",38900,"15k mi"]];
+const col={SUV:"#1d6b5c",Sedan:"#3a5a9b",Truck:"#7a4b2a",Sports:"#ff6f59"};
+const pic=c=>`<svg viewBox="0 0 200 90" width="80%"><path d="M15 70Q18 52 45 48L75 30Q100 22 130 30L160 48Q185 52 186 68V74H15Z" fill="${col[c]}"/><circle cx="55" cy="74" r="13" fill="#111"/><circle cx="148" cy="74" r="13" fill="#111"/></svg>`;
+const $=id=>document.getElementById(id),usd=n=>"$"+Math.round(n).toLocaleString();
+function inv(){const t=$("fType").value,m=+$("fMax").value,q=$("fQ").value.toLowerCase();
+$("inv").innerHTML=cars.filter(c=>(!t||c[1]==t)&&c[2]<=m&&c[0].toLowerCase().includes(q)).map(c=>`<div class="card"><div class="pic" style="background:${col[c[1]]}22">${pic(c[1])}</div><div class="in"><h3>${c[0]}</h3><div class="meta">${c[1]} · ${c[3]}</div><div class="price">${usd(c[2])}</div><a class="btn" href="#approve" data-car="${c[0]}">Check my payment</a></div></div>`).join("")||"<p>No matches. Try a wider search.</p>"}
+["fType","fMax","fQ"].forEach(i=>$(i).addEventListener("input",inv));inv();
+let pick="";$("inv").addEventListener("click",e=>{const a=e.target.closest("[data-car]");if(a){pick=a.dataset.car;draw()}});
+const yr=new Date().getFullYear();$("tY").innerHTML=Array.from({length:15},(_,i)=>`<option>${yr-i}</option>`).join("");
+function trade(){const age=yr-+$("tY").value,mi=+$("tM").value||0;let v=34000*Math.pow(.86,age)-mi*.06;v=Math.max(800,v*+$("tC").value);$("tOut").textContent=usd(v*.9)+" to "+usd(v*1.05)}
+["tY","tM","tC"].forEach(i=>$(i).addEventListener("input",trade));trade();
+let st=0;const d={};
+const S=[()=>`<h3>What are you shopping for?</h3><label>Vehicle</label><input id="v" value="${pick}" placeholder="Any vehicle"><label>Budget per month</label><select id="b"><option>Under $400</option><option>$400 to $600</option><option>$600 to $800</option><option>$800+</option></select>`,
+()=>`<h3>Quick credit picture</h3><label>Credit estimate</label><select id="c"><option>Excellent (720+)</option><option>Good (660 to 719)</option><option>Fair (600 to 659)</option><option>Rebuilding</option></select><label>Monthly income</label><input id="i" type="number" inputmode="numeric" placeholder="5000">`,
+()=>`<h3>Where should we send your options?</h3><label>Name</label><input id="n" required autocomplete="name"><label>Phone</label><input id="p" type="tel" required autocomplete="tel"><label>Email</label><input id="e" type="email" required autocomplete="email"><p style="font-size:12px">By submitting you agree to be contacted about your request. Soft credit check only.</p>`,
+()=>`<h3>You're in.</h3><p>Thanks ${d.n||""}. A finance specialist will reach out shortly with your options${d.v?" for the "+d.v:""}.</p>`];
+function draw(){$("s").innerHTML=S[st]();document.querySelectorAll(".steps i").forEach((x,i)=>x.classList.toggle("on",i<=st));$("back").style.visibility=st&&st<3?"visible":"hidden";$("next").style.display=st<3?"":"none";$("next").textContent=st==2?"Get my options":"Next"}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+$("f").addEventListener("submit",e=>{e.preventDefault();$("s").querySelectorAll("input,select").forEach(x=>d[x.id]=esc(x.value));st++;draw()});
+$("back").addEventListener("click",()=>{st--;draw()});draw();
+}</script></body></html>

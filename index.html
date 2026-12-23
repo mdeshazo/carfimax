@@ -6,12 +6,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Spacing: 4 8 12 16 24 32 48 64 96. Cards sit 16 apart, sections 64. Text: 14 16 20 28 40 56. Weights: 400 700. Corners: 16 for cards, full for buttons and boxes. */
-:root{--navy:#0B1F3A;--blue:#1570EF;--blue2:#4C9AFF;--sky:#EAF2FF;--bg:#F4F7FB;--ink:#0B1F3A;--mut:#5A6B85;--line:#E2E8F1;--card:#fff;--good:#12A150;--r:16px;--pill:999px;--gap:16px;--section:64px}
+/* Spacing: 4 8 12 16 24 32 48 64 96. Cards sit 16 apart, sections 96, 64 on a phone. Text: 14 16 20 28 40 56. Weights: 400 700. Corners: 16 for cards, full for buttons and boxes. */
+:root{--navy:#0B1F3A;--blue:#1570EF;--blue2:#4C9AFF;--sky:#EAF2FF;--bg:#F4F7FB;--ink:#0B1F3A;--mut:#5A6B85;--line:#E2E8F1;--card:#fff;--good:#12A150;--r:16px;--pill:999px;--gap:16px;--section:96px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0 0 16px;letter-spacing:-.025em;font-weight:700}
+h1,h2{text-wrap:balance}
 h1{font-size:56px}h2{font-size:40px}h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
 b{font-weight:700}
 p{margin:0 0 16px}
@@ -35,8 +36,14 @@ header.top nav a{display:flex;align-items:center;min-height:44px;text-decoration
 header.top nav a:hover{color:var(--navy)}
 
 /* hero */
-.hero{background:radial-gradient(900px 500px at 85% 10%,rgb(76 154 255/.35),transparent 60%),linear-gradient(160deg,#0B1F3A 0%,#10305C 60%,#1550A8 100%);color:#fff;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.hero .go{min-height:56px;padding:0 32px;margin:8px 0 32px}
+.find{border-top:1px solid rgb(255 255 255/.15);padding-top:32px}
+.find .search{margin-top:0}
+.find .search .btn{background:var(--navy)}
+.find .search .btn:hover{background:#10305C}
+.carwrap{background:#10305C;border-radius:var(--r);padding:56px 16px}
 .hero .over{color:#8FB9FF;margin-bottom:8px}
 .hero .lead{color:#C9DAF5;font-size:20px;max-width:32em}
 .search{display:flex;gap:8px;background:#fff;border-radius:var(--pill);padding:4px;margin:24px 0 16px;max-width:560px}
@@ -52,7 +59,9 @@ svg.car{display:block;width:100%;height:auto}
 
 /* four promises */
 .trust{border-bottom:1px solid var(--line)}
-.trust .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;padding-top:32px;padding-bottom:32px}
+.trust .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:32px;padding-bottom:32px}
+.trust .w>div{padding:0 32px;border-left:1px solid var(--line)}
+.trust .w>div:first-child{padding-left:0;border-left:0}
 .trust b{display:block;margin-bottom:4px}.trust span{display:block;color:var(--mut);font-size:14px}
 
 .head{margin-bottom:24px}
@@ -66,29 +75,45 @@ svg.car{display:block;width:100%;height:auto}
 .ftab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 select,input.f{font:400 16px "Plus Jakarta Sans";min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--pill);background:#fff;color:var(--ink)}
 .filters .sp{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--gap)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.card .pic{position:relative;height:170px;display:grid;place-items:center;background:linear-gradient(180deg,#F1F5FB,#E3EBF6)}
-.card .in{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:16px;margin:0}
+.lot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.lot .side{position:sticky;top:96px}
+.lot select{flex:none}.lot input.f{flex:1;min-width:0}
+.pic{display:grid;place-items:center;background:var(--bg)}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:24px}
+.feat[hidden],.rows[hidden]{display:none}
+.feat .pic{height:216px;border-bottom:1px solid var(--line)}
+.feat .in{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.feat h3{margin:0}
+.feat .price{font-size:28px;line-height:1.2}
+.feat .meta{grid-column:1/-1}
+.feat .btn{grid-column:1/-1;margin-top:16px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.row{display:grid;grid-template-columns:136px minmax(0,1fr) auto;grid-template-areas:"pic name price" "pic meta btn";gap:4px 24px;align-items:center;padding:20px 24px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .pic{grid-area:pic;height:80px;border-radius:12px}
+.row h3{grid-area:name;font-size:16px;margin:0;align-self:end}
+.row .meta{grid-area:meta;align-self:start}
+.row .price{grid-area:price;text-align:right}
+.row .btn{grid-area:btn;min-height:44px;padding:0 16px;font-size:14px}
 .meta{color:var(--mut);font-size:14px}
-.price{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-.card .btn{margin-top:auto;padding:0 16px}
+.price{font-size:20px;font-weight:700;letter-spacing:-.02em}
 .note{font-size:14px;color:var(--mut);margin:16px 0 0}
-.none{grid-column:1/-1;text-align:center;color:var(--mut);padding:48px 16px;margin:0}
+.none{text-align:center;color:var(--mut);padding:48px 16px;margin:0}
 
 /* how it works */
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);counter-reset:s}
-.steps3 div{background:var(--bg);border-radius:var(--r);padding:24px}
+.how{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.steps3{counter-reset:s;border-bottom:1px solid var(--line)}
+.steps3 div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 32px;align-items:baseline;border-top:1px solid var(--line);padding:32px 0;counter-increment:s}
+.steps3 div::before{content:counter(s);grid-row:1/3;color:var(--blue);font-size:40px;font-weight:700;line-height:1}
 .steps3 h3{margin-bottom:8px}
-.steps3 h3::before{counter-increment:s;content:counter(s);color:var(--blue);margin-right:8px}
-.steps3 p{color:var(--mut);margin:0}
+.steps3 p{grid-column:2;color:var(--mut);margin:0}
 
 /* trade */
-.band{background:linear-gradient(135deg,#1570EF,#0B4FBF);color:#fff}
+.band{background:var(--blue);color:#fff}
 .band p{color:#D6E4FF}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px 48px;align-items:center}
-.box{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:center}
+#approve .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.box{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:32px}
 .box label{display:block;font-weight:700;font-size:14px;margin:16px 0 4px;color:var(--mut)}
 .box label:first-of-type{margin-top:0}
 .box input,.box select{width:100%;min-height:48px;border-radius:var(--pill);border:1px solid var(--line);background:#fff;color:var(--ink);font:400 16px "Plus Jakarta Sans";padding:0 16px}
@@ -116,6 +141,7 @@ footer p{max-width:62em;margin:0}
 /* tablet and phone: logo scrolls away, the menu row stays, the main button sits in thumb reach */
 @media(max-width:860px){
 html{scroll-padding-top:44px}
+:root{--section:64px}
 h1{font-size:40px}h2{font-size:28px}
 .w{padding:0 16px}
 header.top{top:-56px}
@@ -126,19 +152,28 @@ header.top nav a{font-size:14px}
 header.top .btn{display:none}
 .hero{padding:32px 0}
 .hero .w{grid-template-columns:1fr;gap:16px}
-.carwrap{width:100%;max-width:460px;margin:0 auto}
-.trust .w{grid-template-columns:1fr;gap:16px}
-.steps3{grid-template-columns:1fr}
+.hero .go{width:100%;margin-bottom:24px}
+.find{border-top:0;padding-top:0}
+.carwrap{order:-1;width:100%;max-width:460px;margin:0 auto;padding:0;background:none}
+.lot,.how,.two,#approve .two{grid-template-columns:minmax(0,1fr)}
+.lot,.how{gap:24px}
+.lot .side{position:static}
+.trust .w{grid-template-columns:1fr;padding-top:8px;padding-bottom:8px}
+.trust .w>div{padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+.trust .w>div:first-child{border-top:0}
+.steps3 div{gap:0 16px;padding:24px 0}
 .box{padding:16px}
 .sticky{display:block}.sticky[hidden]{display:none}
 footer{padding-bottom:96px}
 }
+@media(min-width:861px) and (max-width:1080px){.lot,.how,.two,#approve .two{grid-template-columns:minmax(0,1fr)}.lot .side{position:static}}
 @media(max-width:520px){
 header.top nav{justify-content:space-between;gap:12px}
-.ftab{padding:0 12px}.filters .sp{flex:none;width:100%;margin-top:-8px}
+.ftab{padding:0 12px}
 .filters select{flex:0 0 136px}.filters input.f{flex:1 1 0}
-.card{display:grid;grid-template-columns:120px minmax(0,1fr)}
-.card .pic{height:auto}
+.feat .pic{height:168px}.feat .in{padding:16px}
+.row{grid-template-columns:104px minmax(0,1fr) auto;grid-template-areas:"pic name name" "pic meta price" "btn btn btn";gap:4px 16px;padding:16px}
+.row .pic{height:72px}.row .btn{margin-top:12px}
 .row3{grid-template-columns:1fr 1fr}.row3>:last-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -155,9 +190,10 @@ header.top nav{justify-content:space-between;gap:12px}
 <p class="over">Shop, trade, and finance online</p>
 <h1>Your next car. Know your options before you walk in.</h1>
 <p class="lead">Pick the car, value your trade, and see your financing options in about two minutes. No pressure, no runaround, no surprise fees at the desk.</p>
-<form class="search" id="heroSearch" role="search"><input id="hq" placeholder="Search make or model" aria-label="Search make or model"><button class="btn" type="submit">Search</button></form>
+<a class="btn go" href="#approve">Get prequalified</a>
+<div class="find"><form class="search" id="heroSearch" role="search"><input id="hq" placeholder="Search make or model" aria-label="Search make or model"><button class="btn" type="submit">Search</button></form>
 <div class="chips" aria-label="Shop by body type"><button class="chip" data-type="SUV">SUVs</button><button class="chip" data-type="Sedan">Sedans</button><button class="chip" data-type="Truck">Trucks</button><button class="chip" data-type="Sports">Sports</button></div>
-<div class="stats"><div><b>Soft pull</b>to get started</div><div><b>Every tier</b>of credit welcome</div></div>
+<div class="stats"><div><b>Soft pull</b>to get started</div><div><b>Every tier</b>of credit welcome</div></div></div>
 </div>
 <div class="carwrap"><svg class="car" viewBox="0 0 600 300" role="img" aria-label="Car illustration">
 <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA2FF"/><stop offset="1" stop-color="#1570EF"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1F3A"/><stop offset="1" stop-color="#1D3A66"/></linearGradient></defs>
@@ -179,20 +215,25 @@ header.top nav{justify-content:space-between;gap:12px}
 <div><b>Trade on the spot</b><span>Put your trade value straight toward your down payment.</span></div>
 </div></div>
 
-<section id="inventory"><div class="w">
+<section id="inventory"><div class="w lot">
+<div class="side">
 <div class="head"><h2>Pick from what's on the lot today</h2><p>Filter by type and budget. Tap any car to see your financing options for it.</p></div>
 <div class="filters">
 <button class="ftab" data-f="" aria-pressed="true">All</button><button class="ftab" data-f="SUV" aria-pressed="false">SUV</button><button class="ftab" data-f="Sedan" aria-pressed="false">Sedan</button><button class="ftab" data-f="Truck" aria-pressed="false">Truck</button><button class="ftab" data-f="Sports" aria-pressed="false">Sports</button>
-<span class="sp"></span>
+</div>
+<div class="filters">
 <select id="fMax" aria-label="Max price"><option value="999999">Any price</option><option value="25000">Under $25k</option><option value="40000">Under $40k</option><option value="60000">Under $60k</option></select>
 <input class="f" id="fQ" placeholder="Search make or model" aria-label="Search inventory">
 </div>
-<div class="grid" id="inv"></div>
+<article class="feat" id="feat"></article>
+</div>
+<div>
+<div class="rows" id="inv"></div>
 <p class="note">Sample cars shown. These aren't for sale yet.</p>
-</div></section>
+</div></div></section>
 
-<section id="how"><div class="w">
-<div class="head"><h2>Car shopping, minus the runaround</h2></div>
+<section id="how"><div class="w how">
+<div><h2>Car shopping, minus the runaround</h2></div>
 <div class="steps3">
 <div><h3>Find your car</h3><p>Browse what's in stock and filter by body type, budget, or model.</p></div>
 <div><h3>Value your trade</h3><p>Get a quick ballpark now.</p></div>
@@ -235,12 +276,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let type="";
 function setType(t){type=t;document.querySelectorAll(".ftab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===t));inv()}
 function inv(){const m=+$("fMax").value,q=$("fQ").value.toLowerCase();
-$("inv").innerHTML=cars.filter(c=>(!type||c[1]==type)&&c[2]<=m&&c[0].toLowerCase().includes(q)).map(c=>`<article class="card"><div class="pic">${pic(c[1])}</div><div class="in"><h3>${c[0]}</h3><div class="meta">${c[1]} · ${c[3]}</div><div class="price">${usd(c[2])}</div><a class="btn" href="#approve" data-car="${c[0]}">See ${c[4]} options</a></div></article>`).join("")||`<p class="none">No matches. Try a different filter.</p>`}
+const list=cars.filter(c=>(!type||c[1]==type)&&c[2]<=m&&c[0].toLowerCase().includes(q)),[top,...rest]=list;
+const car=c=>`<div class="pic">${pic(c[1])}</div>`,info=c=>`<h3>${c[0]}</h3><div class="price">${usd(c[2])}</div><div class="meta">${c[1]} · ${c[3]}</div><a class="btn" href="#approve" data-car="${c[0]}">See ${c[4]} options</a>`;
+$("feat").hidden=!top;$("feat").innerHTML=top?car(top)+`<div class="in">${info(top)}</div>`:"";
+$("inv").hidden=!!top&&!rest.length;$("inv").innerHTML=top?rest.map(c=>`<article class="row">${car(c)}${info(c)}</article>`).join(""):`<p class="none">No matches. Try a different filter.</p>`}
 document.querySelectorAll(".ftab").forEach(b=>b.addEventListener("click",()=>setType(b.dataset.f)));
 ["fMax","fQ"].forEach(i=>$(i).addEventListener("input",inv));inv();
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{setType(b.dataset.type);$("inventory").scrollIntoView()}));
 $("heroSearch").addEventListener("submit",e=>{e.preventDefault();$("fQ").value=$("hq").value;setType("");$("inventory").scrollIntoView()});
-let pick="";$("inv").addEventListener("click",e=>{const a=e.target.closest("[data-car]");if(a){pick=a.dataset.car;st=0;draw()}});
+let pick="";$("inventory").addEventListener("click",e=>{const a=e.target.closest("[data-car]");if(a){pick=a.dataset.car;st=0;draw()}});
 const yr=new Date().getFullYear();$("tY").innerHTML=Array.from({length:15},(_,i)=>`<option>${yr-i}</option>`).join("");
 function trade(){const age=yr-+$("tY").value,mi=+$("tM").value||0;let v=34000*Math.pow(.86,age)-mi*.06;v=Math.max(800,v*+$("tC").value);$("tOut").textContent=usd(v*.9)+" to "+usd(v*1.05)}
 ["tY","tM","tC"].forEach(i=>$(i).addEventListener("input",trade));trade();
@@ -256,5 +300,5 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();const bad=[...$("s
 if(st==2){const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.style.display="none";try{await send()}catch(x){er.textContent=x.message;er.style.display="block";b.disabled=false;b.textContent="See my options";return}b.disabled=false}
 st++;draw()});
 $("back").addEventListener("click",()=>{st--;draw()});draw();
-if("IntersectionObserver" in window)new IntersectionObserver(e=>{document.querySelector(".sticky").hidden=e[0].isIntersecting}).observe($("f"));
+if("IntersectionObserver" in window){const seen=new Set,o=new IntersectionObserver(l=>{l.forEach(e=>seen[e.isIntersecting?"add":"delete"](e.target));document.querySelector(".sticky").hidden=seen.size>0});o.observe($("f"));o.observe(document.querySelector(".go"))}
 }</script></body></html>

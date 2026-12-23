@@ -4,123 +4,144 @@
 <meta name="description" content="Browse cars, value your trade, and see your financing options in about two minutes. Soft credit check to start.">
 <meta name="theme-color" content="#0B1F3A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1F3A;--blue:#1570EF;--blue2:#4C9AFF;--sky:#EAF2FF;--bg:#F4F7FB;--ink:#0B1F3A;--mut:#5A6B85;--line:#E2E8F1;--card:#fff;--good:#12A150;--r:18px;--shadow:0 1px 2px rgb(11 31 58/.06),0 10px 30px rgb(11 31 58/.08)}
+/* Spacing: 4 8 12 16 24 32 48 64 96. Cards sit 16 apart, sections 64. Text: 14 16 20 28 40 56. Weights: 400 700. Corners: 16 for cards, full for buttons and boxes. */
+:root{--navy:#0B1F3A;--blue:#1570EF;--blue2:#4C9AFF;--sky:#EAF2FF;--bg:#F4F7FB;--ink:#0B1F3A;--mut:#5A6B85;--line:#E2E8F1;--card:#fff;--good:#12A150;--r:16px;--pill:999px;--gap:16px;--section:64px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0 0 14px;letter-spacing:-.025em;font-weight:800}
-h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px;letter-spacing:-.01em}
-p{margin:0 0 14px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 16px;letter-spacing:-.025em;font-weight:700}
+h1{font-size:56px}h2{font-size:40px}h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+b{font-weight:700}
+p{margin:0 0 16px}
 a{color:inherit}
-.w{max-width:1240px;margin:auto;padding:0 20px}
-.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgb(21 112 239/.3);transition:transform .15s,box-shadow .15s,background .15s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgb(21 112 239/.36)}
-.btn.ghost{background:#fff;color:var(--navy);box-shadow:none;border:1.5px solid var(--line)}
-.btn.white{background:#fff;color:var(--blue);box-shadow:0 6px 18px rgb(0 0 0/.15)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+section{padding:var(--section) 0}
+.w{max-width:1248px;margin:auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--pill);border:0;background:var(--blue);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:#0B4FBF}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible,.ftab:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
 
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:rgb(255 255 255/.92);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-header.top .w{display:flex;align-items:center;gap:28px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--navy);margin-right:auto}
-.logo i{width:38px;height:38px;border-radius:11px;background:var(--blue);display:grid;place-items:center;box-shadow:0 4px 12px rgb(21 112 239/.35)}
+header.top .w{display:flex;align-items:center;gap:0 32px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--navy);margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:11px;background:var(--blue);display:grid;place-items:center}
 .logo span b{color:var(--blue)}
-header.top nav{display:flex;gap:26px}
-header.top nav a{text-decoration:none;font-weight:600;color:var(--mut);font-size:15px}
+header.top nav{display:flex;gap:24px}
+header.top nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--mut)}
 header.top nav a:hover{color:var(--navy)}
-header.top .btn{min-height:44px;padding:0 20px;font-size:15px}
-@media(max-width:860px){header.top nav{display:none}}
 
 /* hero */
-.hero{position:relative;background:radial-gradient(900px 500px at 85% 10%,rgb(76 154 255/.35),transparent 60%),linear-gradient(160deg,#0B1F3A 0%,#10305C 60%,#1550A8 100%);color:#fff;padding:72px 0 120px;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
-.hero p.lead{color:#C9DAF5;font-size:19px;max-width:32em}
-.search{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;margin:26px 0 18px;max-width:560px;box-shadow:0 16px 40px rgb(0 0 0/.25)}
-.search input{flex:1;border:0;background:transparent;font:500 16px "Plus Jakarta Sans";padding:0 18px;color:var(--ink);outline:none;min-height:50px}
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgb(76 154 255/.35),transparent 60%),linear-gradient(160deg,#0B1F3A 0%,#10305C 60%,#1550A8 100%);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .over{color:#8FB9FF;margin-bottom:8px}
+.hero .lead{color:#C9DAF5;font-size:20px;max-width:32em}
+.search{display:flex;gap:8px;background:#fff;border-radius:var(--pill);padding:4px;margin:24px 0 16px;max-width:560px}
+.search:focus-within{outline:3px solid var(--blue2);outline-offset:2px}
+.search input{flex:1;border:0;border-radius:var(--pill);background:transparent;font:400 16px "Plus Jakarta Sans";padding:0 16px;color:var(--ink);outline:none;min-height:48px}
+.search input:focus-visible{outline:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid rgb(255 255 255/.28);background:rgb(255 255 255/.08);color:#fff;border-radius:999px;padding:8px 16px;font:600 14px "Plus Jakarta Sans";cursor:pointer;transition:background .15s}
+.chip{min-height:44px;border:1px solid rgb(255 255 255/.28);background:rgb(255 255 255/.08);color:#fff;border-radius:var(--pill);padding:0 16px;font:400 14px "Plus Jakarta Sans";cursor:pointer;transition:background .15s}
 .chip:hover{background:rgb(255 255 255/.18)}
-.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px}
-.stats div{font-size:14px;color:#C9DAF5}.stats b{display:block;font-size:24px;color:#fff;letter-spacing:-.02em}
-.carwrap{position:relative}
-.carwrap::before{content:"";position:absolute;inset:8% 4% 14%;border-radius:50%;background:radial-gradient(closest-side,rgb(76 154 255/.45),transparent);filter:blur(10px)}
-svg.car{position:relative;width:100%;height:auto;filter:drop-shadow(0 30px 30px rgb(0 0 0/.35))}
-@media(max-width:860px){.hero .w{grid-template-columns:1fr}.hero{padding:48px 0 96px}.carwrap{order:-1;max-width:460px}}
+.stats{display:flex;gap:16px 32px;flex-wrap:wrap;margin-top:32px}
+.stats div{font-size:14px;color:#C9DAF5}.stats b{display:block;font-size:28px;line-height:1.2;color:#fff;letter-spacing:-.02em}
+svg.car{display:block;width:100%;height:auto}
 
-/* trust strip */
-.trust{margin-top:-64px;position:relative;z-index:2}
-.trust .w>div{background:#fff;border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.trust .t{padding:24px;display:flex;gap:14px;align-items:flex-start;border-right:1px solid var(--line)}
-.trust .t:last-child{border-right:0}
-.trust .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sky);display:grid;place-items:center;color:var(--blue)}
-.trust b{display:block;font-size:16px}.trust span{color:var(--mut);font-size:14px;line-height:1.45}
-@media(max-width:900px){.trust .w>div{grid-template-columns:1fr 1fr}.trust .t:nth-child(2){border-right:0}.trust .t:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:520px){.trust .w>div{grid-template-columns:1fr}.trust .t{border-right:0;border-bottom:1px solid var(--line)}.trust .t:last-child{border-bottom:0}}
+/* four promises */
+.trust{border-bottom:1px solid var(--line)}
+.trust .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;padding-top:32px;padding-bottom:32px}
+.trust b{display:block;margin-bottom:4px}.trust span{display:block;color:var(--mut);font-size:14px}
 
-section{padding:88px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
-.head p{color:var(--mut);margin:0;max-width:34em}
+.head{margin-bottom:24px}
+.head h2{margin-bottom:8px}
+.head p{color:var(--mut);margin:0}
 
 /* inventory */
 #inventory{background:var(--bg)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
-.ftab{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 18px;font:600 14px "Plus Jakarta Sans";cursor:pointer}
-.ftab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-select,input.f{font:500 15px "Plus Jakarta Sans";min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.ftab{min-height:44px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:var(--pill);padding:0 16px;font:400 14px "Plus Jakarta Sans";cursor:pointer}
+.ftab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+select,input.f{font:400 16px "Plus Jakarta Sans";min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--pill);background:#fff;color:var(--ink)}
 .filters .sp{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
-.card{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgb(11 31 58/.06),0 18px 40px rgb(11 31 58/.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--gap)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .card .pic{position:relative;height:170px;display:grid;place-items:center;background:linear-gradient(180deg,#F1F5FB,#E3EBF6)}
-.card .badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--good);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;box-shadow:0 2px 6px rgb(11 31 58/.08)}
-.card .in{padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:18px;margin:0}
+.card .badge{position:absolute;top:8px;left:8px;background:#fff;color:var(--good);font-size:14px;line-height:16px;border-radius:var(--pill);padding:4px 8px}
+.card .in{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:16px;margin:0}
 .meta{color:var(--mut);font-size:14px}
-.price{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:8px 0 14px}
-.card .btn{margin-top:auto;min-height:46px}
-.note{font-size:13px;color:var(--mut);margin-top:20px}
-.none{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+.price{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.card .btn{margin-top:auto;padding:0 16px}
+.note{font-size:14px;color:var(--mut);margin:16px 0 0}
+.none{grid-column:1/-1;text-align:center;color:var(--mut);padding:48px 16px;margin:0}
 
 /* how it works */
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
-.steps3 div{background:var(--bg);border-radius:var(--r);padding:28px}
-.steps3 div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:16px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);counter-reset:s}
+.steps3 div{background:var(--bg);border-radius:var(--r);padding:24px}
+.steps3 h3{margin-bottom:8px}
+.steps3 h3::before{counter-increment:s;content:counter(s);color:var(--blue);margin-right:8px}
 .steps3 p{color:var(--mut);margin:0}
-@media(max-width:780px){.steps3{grid-template-columns:1fr}}
 
 /* trade */
 .band{background:linear-gradient(135deg,#1570EF,#0B4FBF);color:#fff}
 .band p{color:#D6E4FF}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:center}
-.box{background:#fff;color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 24px 60px rgb(6 16 31/.22)}
-.box label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px 48px;align-items:center}
+.box{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.box label{display:block;font-weight:700;font-size:14px;margin:16px 0 4px;color:var(--mut)}
 .box label:first-of-type{margin-top:0}
-.box input,.box select{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:500 16px "Plus Jakarta Sans";padding:0 14px}
+.box input,.box select{width:100%;min-height:48px;border-radius:var(--pill);border:1px solid var(--line);background:#fff;color:var(--ink);font:400 16px "Plus Jakarta Sans";padding:0 16px}
 .box input:focus,.box select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgb(21 112 239/.15)}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:480px){.row3{grid-template-columns:1fr}}
-.est{background:var(--sky);border-radius:14px;padding:18px;margin-top:20px}
-.est small{display:block;color:var(--mut);font-weight:600;font-size:13px}
-.est b{display:block;font-size:34px;letter-spacing:-.03em;color:var(--blue)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.est{background:var(--sky);border-radius:var(--r);padding:16px;margin-top:24px}
+.est small{display:block;color:var(--mut);font-size:14px}
+.est b{display:block;font-size:28px;line-height:1.3;letter-spacing:-.03em;color:var(--blue)}
 
 /* approve */
-.prog{display:flex;gap:8px;margin-bottom:20px}.prog i{flex:1;height:6px;border-radius:999px;background:var(--line)}.prog i.on{background:var(--blue)}
-.box h3{font-size:22px}
-.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
-.checks li{display:flex;gap:12px;align-items:flex-start}
-.checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231570EF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
-.checks b{display:block}.checks span{color:var(--mut);font-size:15px}
-.fine{font-size:12.5px;color:var(--mut);margin-top:12px}
+.prog{display:flex;gap:8px;margin-bottom:24px}.prog i{flex:1;height:4px;border-radius:var(--pill);background:var(--line)}.prog i.on{background:var(--blue)}
+.acts{display:flex;gap:8px;margin-top:24px}.acts #next{flex:1}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231570EF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/20px no-repeat}
+.checks b{display:block}.checks span{color:var(--mut)}
+.fine{font-size:14px;color:var(--mut);margin:12px 0 0}
 
 footer{background:var(--navy);color:#A9B8D0;padding:48px 0;font-size:14px}
-footer .logo{color:#fff;margin-bottom:14px}
-footer p{max-width:62em}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:19;box-shadow:0 -8px 24px rgb(11 31 58/.08)}
+footer .logo{color:#fff;margin-bottom:16px}
+footer p{max-width:62em;margin:0}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:19}
 .sticky .btn{width:100%}
-@media(max-width:700px){.sticky{display:block}footer{padding-bottom:110px}section{padding:64px 0}}
+
+/* tablet and phone: logo scrolls away, the menu row stays, the main button sits in thumb reach */
+@media(max-width:860px){
+html{scroll-padding-top:44px}
+h1{font-size:40px}h2{font-size:28px}
+.w{padding:0 16px}
+header.top{top:-56px}
+header.top .w{flex-wrap:wrap}
+header.top .logo{height:56px}
+header.top nav{order:3;width:100%}
+header.top nav a{font-size:14px}
+header.top .btn{display:none}
+.hero{padding:32px 0}
+.hero .w{grid-template-columns:1fr;gap:16px}
+.carwrap{width:100%;max-width:460px;margin:0 auto}
+.trust .w{grid-template-columns:1fr 1fr;gap:16px}
+.steps3{grid-template-columns:1fr}
+.box{padding:16px}
+.sticky{display:block}.sticky[hidden]{display:none}
+footer{padding-bottom:96px}
+}
+@media(max-width:520px){
+header.top nav{justify-content:space-between;gap:12px}
+.ftab{padding:0 12px}.filters .sp{flex:none;width:100%;margin-top:-8px}
+.filters select{flex:0 0 136px}.filters input.f{flex:1 1 0}
+.card{display:grid;grid-template-columns:120px minmax(0,1fr)}
+.card .pic{height:auto}
+.row3{grid-template-columns:1fr 1fr}.row3>:last-child{grid-column:1/-1}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
@@ -132,12 +153,12 @@ footer p{max-width:62em}
 
 <section class="hero" aria-label="Intro"><div class="w">
 <div>
-<span class="eyebrow" style="color:#8FB9FF">Shop, trade, and finance online</span>
+<p class="over">Shop, trade, and finance online</p>
 <h1>Your next car, approved before you walk in.</h1>
 <p class="lead">Pick the car, value your trade, and see your financing options in about two minutes. No pressure, no runaround, no surprise fees at the desk.</p>
 <form class="search" id="heroSearch" role="search"><input id="hq" placeholder="Search make or model" aria-label="Search make or model"><button class="btn" type="submit">Search</button></form>
 <div class="chips" aria-label="Shop by body type"><button class="chip" data-type="SUV">SUVs</button><button class="chip" data-type="Sedan">Sedans</button><button class="chip" data-type="Truck">Trucks</button><button class="chip" data-type="Sports">Sports</button></div>
-<div class="stats"><div><b>2 min</b>to see options</div><div><b>Soft pull</b>to get started</div><div><b>Every tier</b>of credit welcome</div></div>
+<div class="stats"><div><b>Soft pull</b>to get started</div><div><b>Every tier</b>of credit welcome</div></div>
 </div>
 <div class="carwrap"><svg class="car" viewBox="0 0 600 300" role="img" aria-label="Car illustration">
 <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA2FF"/><stop offset="1" stop-color="#1570EF"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1F3A"/><stop offset="1" stop-color="#1D3A66"/></linearGradient></defs>
@@ -153,15 +174,15 @@ footer p{max-width:62em}
 </svg></div>
 </div></section>
 
-<div class="trust"><div class="w"><div>
-<div class="t"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b>Inspected and ready</b><span>Every car gets a multi point inspection before it's listed.</span></div></div>
-<div class="t"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><b>No hidden fees</b><span>The price you see is the price on the paperwork, plus tax and title.</span></div></div>
-<div class="t"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><b>Delivery option</b><span>Sign online and we'll bring it to your driveway.</span></div></div>
-<div class="t"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div><div><b>Trade on the spot</b><span>Put your trade value straight toward your down payment.</span></div></div>
-</div></div></div>
+<div class="trust"><div class="w">
+<div><b>Inspected and ready</b><span>Every car gets a multi point inspection before it's listed.</span></div>
+<div><b>No hidden fees</b><span>The price you see is the price on the paperwork, plus tax and title.</span></div>
+<div><b>Delivery option</b><span>Sign online and we'll bring it to your driveway.</span></div>
+<div><b>Trade on the spot</b><span>Put your trade value straight toward your down payment.</span></div>
+</div></div>
 
 <section id="inventory"><div class="w">
-<div class="head"><div><span class="eyebrow">Shop cars</span><h2>Pick from what's on the lot today</h2></div><p>Filter by type and budget. Tap any car to see your financing options for it.</p></div>
+<div class="head"><h2>Pick from what's on the lot today</h2><p>Filter by type and budget. Tap any car to see your financing options for it.</p></div>
 <div class="filters">
 <button class="ftab" data-f="" aria-pressed="true">All</button><button class="ftab" data-f="SUV" aria-pressed="false">SUV</button><button class="ftab" data-f="Sedan" aria-pressed="false">Sedan</button><button class="ftab" data-f="Truck" aria-pressed="false">Truck</button><button class="ftab" data-f="Sports" aria-pressed="false">Sports</button>
 <span class="sp"></span>
@@ -173,22 +194,22 @@ footer p{max-width:62em}
 </div></section>
 
 <section id="how"><div class="w">
-<div class="head"><div><span class="eyebrow">How it works</span><h2>Car shopping, minus the runaround</h2></div></div>
+<div class="head"><h2>Car shopping, minus the runaround</h2></div>
 <div class="steps3">
 <div><h3>Find your car</h3><p>Browse what's in stock and filter by body type, budget, or model.</p></div>
-<div><h3>Value your trade</h3><p>Get a quick ballpark now. We confirm it with a 15 minute in person look.</p></div>
+<div><h3>Value your trade</h3><p>Get a quick ballpark now.</p></div>
 <div><h3>See your options</h3><p>A soft credit check to start, so your score isn't touched. A hard pull only happens if you choose to move forward.</p></div>
 </div></div></section>
 
 <section class="band" id="trade"><div class="w two">
-<div><span class="eyebrow" style="color:#BFD7FF">Trade in</span><h2>Find out what your trade is worth</h2><p>Enter a few details for a quick ballpark. We confirm the final number with a 15 minute in person look.</p></div>
+<div><h2>Find out what your trade is worth</h2><p>Enter a few details for a quick ballpark. We confirm the final number with a 15 minute in person look.</p></div>
 <div class="box">
 <div class="row3"><div><label for="tY">Year</label><select id="tY"></select></div><div><label for="tM">Miles</label><input id="tM" type="number" inputmode="numeric" value="60000"></div><div><label for="tC">Condition</label><select id="tC"><option value="1.1">Excellent</option><option value="1" selected>Good</option><option value=".85">Fair</option><option value=".65">Rough</option></select></div></div>
 <div class="est"><small>Estimated trade value</small><b id="tOut">$0</b><small>Estimate only. Final offer after inspection.</small></div>
 </div></div></section>
 
 <section id="approve"><div class="w two">
-<div><span class="eyebrow">Financing</span><h2>See your financing options</h2><p style="color:var(--mut)">Three quick steps. It starts with a soft credit check, so your score isn't touched.</p>
+<div><h2>See your financing options</h2><p style="color:var(--mut)">Three quick steps. It starts with a soft credit check, so your score isn't touched.</p>
 <ul class="checks">
 <li><div><b>Every credit tier</b><span>We work with lenders for great credit, rebuilding credit, and first time buyers.</span></div></li>
 <li><div><b>Real numbers first</b><span>You see your options before you sit down with a salesperson.</span></div></li>
@@ -197,17 +218,17 @@ footer p{max-width:62em}
 <form class="box" id="f" novalidate>
 <div class="prog"><i class="on"></i><i></i><i></i></div>
 <div id="s"></div>
-<div style="display:flex;gap:10px;margin-top:20px"><button type="button" class="btn ghost" id="back">Back</button><button class="btn" id="next" style="flex:1">Next</button></div>
+<div class="acts"><button type="button" class="btn ghost" id="back">Back</button><button class="btn" id="next">Next</button></div>
 </form></div></section>
 
 <footer><div class="w">
 <a class="logo" href="#"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3v-4l2-5h11l4 5h1v4h-2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M6 12h14"/></svg></i><span>CarFi<b>Max</b></span></a>
 <p>All financing is subject to credit approval and lender terms. Payments and rates vary by credit profile, term, down payment, and vehicle. Prices exclude tax, title, license, and dealer documentation fees where applicable. Inventory subject to prior sale. Trade values are estimates until the vehicle is inspected.</p>
 </div></footer>
-<div class="sticky"><a class="btn" href="#approve">See my options in 2 minutes</a></div>
+<div class="sticky"><a class="btn" href="#approve">Get prequalified</a></div>
 
 <script>{
-const cars=[["2023 Toyota RAV4 XLE","SUV",29900,"24k mi"],["2022 Honda Accord Sport","Sedan",26400,"31k mi"],["2021 Ford F-150 XLT","Truck",37800,"42k mi"],["2020 Chevrolet Corvette","Sports",62900,"12k mi"],["2023 Hyundai Tucson","SUV",24900,"18k mi"],["2022 Tesla Model 3","Sedan",31500,"27k mi"],["2021 Ram 1500 Big Horn","Truck",35900,"39k mi"],["2022 Ford Mustang GT","Sports",38900,"15k mi"]];
+const cars=[["2023 Toyota RAV4 XLE","SUV",29900,"24k mi","RAV4"],["2022 Honda Accord Sport","Sedan",26400,"31k mi","Accord"],["2021 Ford F-150 XLT","Truck",37800,"42k mi","F-150"],["2020 Chevrolet Corvette","Sports",62900,"12k mi","Corvette"],["2023 Hyundai Tucson","SUV",24900,"18k mi","Tucson"],["2022 Tesla Model 3","Sedan",31500,"27k mi","Model 3"],["2021 Ram 1500 Big Horn","Truck",35900,"39k mi","Ram 1500"],["2022 Ford Mustang GT","Sports",38900,"15k mi","Mustang"]];
 const col={SUV:"#1570EF",Sedan:"#0B1F3A",Truck:"#5A6B85",Sports:"#FF5A5F"};
 const shape={SUV:"M15 72Q16 46 40 42L62 26Q70 22 130 22L158 40Q186 44 188 66V76H15Z",Sedan:"M14 70Q18 54 46 50L76 32Q100 24 130 32L160 50Q186 54 187 68V76H14Z",Truck:"M12 72V48Q14 40 40 38L60 22H104V44H188V76H12Z",Sports:"M10 72Q14 58 50 54L86 38Q112 32 138 40L168 54Q190 58 190 70V76H10Z"};
 const pic=c=>`<svg viewBox="0 0 200 92" width="78%" aria-hidden="true"><ellipse cx="100" cy="86" rx="82" ry="5" fill="#0B1F3A" opacity=".12"/><path d="${shape[c]}" fill="${col[c]}"/><circle cx="52" cy="76" r="13" fill="#0B1220"/><circle cx="150" cy="76" r="13" fill="#0B1220"/><circle cx="52" cy="76" r="5" fill="#C9D6EA"/><circle cx="150" cy="76" r="5" fill="#C9D6EA"/></svg>`;
@@ -216,7 +237,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let type="";
 function setType(t){type=t;document.querySelectorAll(".ftab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===t));inv()}
 function inv(){const m=+$("fMax").value,q=$("fQ").value.toLowerCase();
-$("inv").innerHTML=cars.filter(c=>(!type||c[1]==type)&&c[2]<=m&&c[0].toLowerCase().includes(q)).map(c=>`<article class="card"><div class="pic"><span class="badge">Inspected</span>${pic(c[1])}</div><div class="in"><h3>${c[0]}</h3><div class="meta">${c[1]} · ${c[3]}</div><div class="price">${usd(c[2])}</div><a class="btn" href="#approve" data-car="${c[0]}">See my options</a></div></article>`).join("")||`<p class="none">No matches. Try a different filter.</p>`}
+$("inv").innerHTML=cars.filter(c=>(!type||c[1]==type)&&c[2]<=m&&c[0].toLowerCase().includes(q)).map(c=>`<article class="card"><div class="pic"><span class="badge">Inspected</span>${pic(c[1])}</div><div class="in"><h3>${c[0]}</h3><div class="meta">${c[1]} · ${c[3]}</div><div class="price">${usd(c[2])}</div><a class="btn" href="#approve" data-car="${c[0]}">See ${c[4]} options</a></div></article>`).join("")||`<p class="none">No matches. Try a different filter.</p>`}
 document.querySelectorAll(".ftab").forEach(b=>b.addEventListener("click",()=>setType(b.dataset.f)));
 ["fMax","fQ"].forEach(i=>$(i).addEventListener("input",inv));inv();
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{setType(b.dataset.type);$("inventory").scrollIntoView()}));
@@ -230,11 +251,12 @@ const S=[()=>`<h3>What are you shopping for?</h3><label for="v">Vehicle</label><
 ()=>`<h3>Quick credit picture</h3><label for="c">Credit estimate</label><select id="c"><option>Excellent (720+)</option><option>Good (660 to 719)</option><option>Fair (600 to 659)</option><option>Rebuilding</option></select><label for="i">Monthly income</label><input id="i" type="number" inputmode="numeric" placeholder="5000">`,
 ()=>`<h3>Where should we send your options?</h3><label for="n">Name</label><input id="n" required autocomplete="name"><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"><label for="e">Email</label><input id="e" type="email" required autocomplete="email"><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><p class="fine" id="err" role="alert" style="color:#C0362C;display:none"></p><p class="fine">By tapping See my options, you agree that CarFiMax and its finance partners may call and text you at the number above about your request, including with automated technology and prerecorded messages. Consent is not a condition of purchase. Message and data rates may apply, and message frequency varies. Reply STOP to opt out or HELP for help. Soft credit check only.</p>`,
 ()=>`<h3>You're in.</h3><p style="color:var(--mut)">Thanks ${d.n||""}. A finance specialist will reach out shortly with your options${d.v?" for the "+d.v:""}.</p>`];
-function draw(){$("s").innerHTML=S[st]();document.querySelectorAll(".prog i").forEach((x,i)=>x.classList.toggle("on",i<=st));$("back").style.visibility=st&&st<3?"visible":"hidden";$("next").style.display=st<3?"":"none";$("next").textContent=st==2?"See my options":"Next"}
+function draw(){$("s").innerHTML=S[st]();document.querySelectorAll(".prog i").forEach((x,i)=>x.classList.toggle("on",i<=st));$("back").style.display=st&&st<3?"":"none";$("next").style.display=st<3?"":"none";$("next").textContent=st==2?"See my options":"Next"}
 const raw={};
 async function send(){const car=cars.find(c=>c[0]===raw.v);const r=await fetch("https://pipe.carfimax.com/api/public/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:raw.n,phone:raw.p,email:raw.e,website:raw.hp,vehicle:raw.v,price:car?car[2]:0,budget:raw.b,credit:raw.c,income:raw.i,consent:"2026-12-13"})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.")}
 $("f").addEventListener("submit",async e=>{e.preventDefault();const bad=[...$("s").querySelectorAll("[required]")].find(x=>!x.checkValidity());if(bad){bad.reportValidity();return}$("s").querySelectorAll("input,select").forEach(x=>{raw[x.id]=x.value.trim();d[x.id]=esc(x.value)});
 if(st==2){const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.style.display="none";try{await send()}catch(x){er.textContent=x.message;er.style.display="block";b.disabled=false;b.textContent="See my options";return}b.disabled=false}
 st++;draw()});
 $("back").addEventListener("click",()=>{st--;draw()});draw();
+if("IntersectionObserver" in window)new IntersectionObserver(e=>{document.querySelector(".sticky").hidden=e[0].isIntersecting}).observe($("f"));
 }</script></body></html>

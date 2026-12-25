@@ -1,311 +1,125 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Car Financing Options and Trade In Estimate | CarFiMax</title>
-<meta name="description" content="Tell us what you want to drive, get a quick trade in estimate, and hear back about your financing options. Starting does not affect your credit.">
+<title>Car Financing Options for Any Credit | CarFiMax</title>
+<meta name="description" content="Tell us what you want to drive, what you can spend, and roughly where your credit is. We follow up with financing options. Starting doesn't check your credit.">
 <link rel="canonical" href="https://carfimax.com/">
-<meta property="og:title" content="Car Financing Options and Trade In Estimate | CarFiMax">
-<meta property="og:description" content="Tell us what you want to drive, get a quick trade in estimate, and hear back about your financing options. Starting does not affect your credit.">
+<meta property="og:title" content="Car Financing Options for Any Credit | CarFiMax">
+<meta property="og:description" content="Tell us what you want to drive, what you can spend, and roughly where your credit is. We follow up with financing options. Starting doesn't check your credit.">
 <meta property="og:url" content="https://carfimax.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CarFiMax", "url": "https://carfimax.com/", "description": "Tell us what you want to drive, get a quick trade in estimate, and hear back about your financing options. Starting does not affect your credit."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CarFiMax", "url": "https://carfimax.com/", "description": "Tell us what you want to drive, what you can spend, and roughly where your credit is. We follow up with financing options. Starting doesn't check your credit."}</script>
 <meta name="theme-color" content="#0B1F3A">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://pipe.carfimax.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Spacing: 4 8 12 16 24 32 48 64 96. Cards sit 16 apart, sections 96, 64 on a phone. Text: 14 16 20 28 40 56. Weights: 400 700. Corners: 16 for cards, full for buttons and boxes. */
-:root{--navy:#0B1F3A;--blue:#1570EF;--blue2:#4C9AFF;--sky:#EAF2FF;--bg:#F4F7FB;--ink:#0B1F3A;--mut:#5A6B85;--line:#E2E8F1;--card:#fff;--good:#12A150;--r:16px;--pill:999px;--gap:16px;--section:96px}
+/* One question at a time. Text: 15 17 20, headings 40 to 68. Corners: 16 for choices, full for the button. */
+:root{--navy:#0B1F3A;--blue:#0F5FD0;--sky:#EAF2FF;--mut:#43536A;--line:#CBD6E6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0 0 16px;letter-spacing:-.025em;font-weight:700}
-h1,h2{text-wrap:balance}
-h1{font-size:56px}h2{font-size:40px}h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
-b{font-weight:700}
-p{margin:0 0 16px}
-a{color:inherit}
-section{padding:var(--section) 0}
-.w{max-width:1248px;margin:auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--pill);border:0;background:var(--blue);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;transition:background .15s}
-.btn:hover{background:#0B4FBF}
-.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.btn.ghost:hover{background:var(--bg)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible,.ftab:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
-
-/* header */
-header.top{position:sticky;top:0;z-index:20;background:rgb(255 255 255/.92);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-header.top .w{display:flex;align-items:center;gap:0 32px;min-height:64px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--navy);margin-right:auto}
-.logo i{width:38px;height:38px;border-radius:11px;background:var(--blue);display:grid;place-items:center}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--mut);font:400 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:908px;margin:auto;padding:0 24px}
+header.w{max-width:none;min-height:76px;display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--navy)}
+.logo i{width:38px;height:38px;border-radius:11px;background:#1570EF;display:grid;place-items:center}
 .logo span b{color:var(--blue)}
-header.top nav{display:flex;gap:24px}
-header.top nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--mut)}
-header.top nav a:hover{color:var(--navy)}
-
-/* hero */
-.hero{background:var(--navy);color:#fff;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
-.hero .go{min-height:56px;padding:0 32px;margin:8px 0 32px}
-.find{border-top:1px solid rgb(255 255 255/.15);padding-top:32px}
-.find .search{margin-top:0}
-.find .search .btn{background:var(--navy)}
-.find .search .btn:hover{background:#10305C}
-.carwrap{background:#10305C;border-radius:var(--r);padding:56px 16px}
-.hero .over{color:#8FB9FF;margin-bottom:8px}
-.hero .lead{color:#C9DAF5;font-size:20px;max-width:32em}
-.search{display:flex;gap:8px;background:#fff;border-radius:var(--pill);padding:4px;margin:24px 0 16px;max-width:560px}
-.search:focus-within{outline:3px solid var(--blue2);outline-offset:2px}
-.search input{flex:1;border:0;border-radius:var(--pill);background:transparent;font:400 16px "Plus Jakarta Sans";padding:0 16px;color:var(--ink);outline:none;min-height:48px}
-.search input:focus-visible{outline:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:44px;border:1px solid rgb(255 255 255/.28);background:rgb(255 255 255/.08);color:#fff;border-radius:var(--pill);padding:0 16px;font:400 14px "Plus Jakarta Sans";cursor:pointer;transition:background .15s}
-.chip:hover{background:rgb(255 255 255/.18)}
-.stats{display:flex;gap:16px 32px;flex-wrap:wrap;margin-top:32px}
-.stats div{font-size:14px;color:#C9DAF5}.stats b{display:block;font-size:28px;line-height:1.2;color:#fff;letter-spacing:-.02em}
-svg.car{display:block;width:100%;height:auto}
-
-/* four promises */
-.trust{border-bottom:1px solid var(--line)}
-.trust .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:32px;padding-bottom:32px}
-.trust .w>div{padding:0 32px;border-left:1px solid var(--line)}
-.trust .w>div:first-child{padding-left:0;border-left:0}
-.trust b{display:block;margin-bottom:4px}.trust span{display:block;color:var(--mut);font-size:14px}
-
-.head{margin-bottom:24px}
-.head h2{margin-bottom:8px}
-.head p{color:var(--mut);margin:0}
-
-/* inventory */
-#inventory{background:var(--bg)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-.ftab{min-height:44px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:var(--pill);padding:0 16px;font:400 14px "Plus Jakarta Sans";cursor:pointer}
-.ftab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
-select,input.f{font:400 16px "Plus Jakarta Sans";min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--pill);background:#fff;color:var(--ink)}
-.filters .sp{flex:1}
-.lot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
-.lot .side{position:sticky;top:96px}
-.lot select{flex:none}.lot input.f{flex:1;min-width:0}
-.pic{display:grid;place-items:center;background:var(--bg)}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:24px}
-.feat[hidden],.rows[hidden]{display:none}
-.feat .pic{height:216px;border-bottom:1px solid var(--line)}
-.feat .in{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
-.feat h3{margin:0}
-.feat .price{font-size:28px;line-height:1.2}
-.feat .meta{grid-column:1/-1}
-.feat .btn{grid-column:1/-1;margin-top:16px}
-.rows{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
-.row{display:grid;grid-template-columns:136px minmax(0,1fr) auto;grid-template-areas:"pic name price" "pic meta btn";gap:4px 24px;align-items:center;padding:20px 24px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row .pic{grid-area:pic;height:80px;border-radius:12px}
-.row h3{grid-area:name;font-size:16px;margin:0;align-self:end}
-.row .meta{grid-area:meta;align-self:start}
-.row .price{grid-area:price;text-align:right}
-.row .btn{grid-area:btn;min-height:44px;padding:0 16px;font-size:14px}
-.meta{color:var(--mut);font-size:14px}
-.price{font-size:20px;font-weight:700;letter-spacing:-.02em}
-.note{font-size:14px;color:var(--mut);margin:16px 0 0}
-.none{text-align:center;color:var(--mut);padding:48px 16px;margin:0}
-
-/* how it works */
-.how{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
-.steps3{counter-reset:s;border-bottom:1px solid var(--line)}
-.steps3 div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 32px;align-items:baseline;border-top:1px solid var(--line);padding:32px 0;counter-increment:s}
-.steps3 div::before{content:counter(s);grid-row:1/3;color:var(--blue);font-size:40px;font-weight:700;line-height:1}
-.steps3 h3{margin-bottom:8px}
-.steps3 p{grid-column:2;color:var(--mut);margin:0}
-
-/* trade */
-.band{background:var(--blue);color:#fff}
-.band p{color:#D6E4FF}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:center}
-#approve .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-.box{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:32px}
-.box label{display:block;font-weight:700;font-size:14px;margin:16px 0 4px;color:var(--mut)}
-.box label:first-of-type{margin-top:0}
-.box input,.box select{width:100%;min-height:48px;border-radius:var(--pill);border:1px solid var(--line);background:#fff;color:var(--ink);font:400 16px "Plus Jakarta Sans";padding:0 16px}
-.box input:focus,.box select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgb(21 112 239/.15)}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.est{background:var(--sky);border-radius:var(--r);padding:16px;margin-top:24px}
-.est small{display:block;color:var(--mut);font-size:14px}
-.est b{display:block;font-size:28px;line-height:1.3;letter-spacing:-.03em;color:var(--blue)}
-
-/* approve */
-.prog{display:flex;gap:8px;margin-bottom:24px}.prog i{flex:1;height:4px;border-radius:var(--pill);background:var(--line)}.prog i.on{background:var(--blue)}
-.acts{display:flex;gap:8px;margin-top:24px}.acts #next{flex:1}
-.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
-.checks li{display:flex;gap:8px;align-items:flex-start}
-.checks li::before{content:"";flex:none;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231570EF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/20px no-repeat}
-.checks b{display:block}.checks span{color:var(--mut)}
-.fine{font-size:14px;color:var(--mut);margin:12px 0 0}
-
-footer{background:var(--navy);color:#A9B8D0;padding:48px 0;font-size:14px}
-footer .logo{color:#fff;margin-bottom:16px}
-footer p{max-width:62em;margin:0}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:19}
-.sticky .btn{width:100%}
-
-/* tablet and phone: logo scrolls away, the menu row stays, the main button sits in thumb reach */
-@media(max-width:860px){
-html{scroll-padding-top:44px}
-:root{--section:64px}
-h1{font-size:40px}h2{font-size:28px}
-.w{padding:0 16px}
-header.top{top:-56px}
-header.top .w{flex-wrap:wrap}
-header.top .logo{height:56px}
-header.top nav{order:3;width:100%}
-header.top nav a{font-size:14px}
-header.top .btn{display:none}
-.hero{padding:32px 0}
-.hero .w{grid-template-columns:1fr;gap:16px}
-.hero .go{width:100%;margin-bottom:24px}
-.find{border-top:0;padding-top:0}
-.carwrap{order:-1;width:100%;max-width:460px;margin:0 auto;padding:0;background:none}
-.lot,.how,.two,#approve .two{grid-template-columns:minmax(0,1fr)}
-.lot,.how{gap:24px}
-.lot .side{position:static}
-.trust .w{grid-template-columns:1fr;padding-top:8px;padding-bottom:8px}
-.trust .w>div{padding:16px 0;border-left:0;border-top:1px solid var(--line)}
-.trust .w>div:first-child{border-top:0}
-.steps3 div{gap:0 16px;padding:24px 0}
-.box{padding:16px}
-.sticky{display:block}.sticky[hidden]{display:none}
-footer{padding-bottom:96px}
-}
-@media(min-width:861px) and (max-width:1080px){.lot,.how,.two,#approve .two{grid-template-columns:minmax(0,1fr)}.lot .side{position:static}}
-@media(max-width:520px){
-header.top nav{justify-content:space-between;gap:12px}
-.ftab{padding:0 12px}
-.filters select{flex:0 0 136px}.filters input.f{flex:1 1 0}
-.feat .pic{height:168px}.feat .in{padding:16px}
-.row{grid-template-columns:104px minmax(0,1fr) auto;grid-template-areas:"pic name name" "pic meta price" "btn btn btn";gap:4px 16px;padding:16px}
-.row .pic{height:72px}.row .btn{margin-top:12px}
-.row3{grid-template-columns:1fr 1fr}.row3>:last-child{grid-column:1/-1}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+main{padding:16px 0 72px}
+#f{min-height:560px}
+.prog{display:flex;align-items:center;gap:14px;min-height:44px;margin-bottom:20px;font-size:15px}
+.prog div{flex:1;height:6px;border-radius:3px;background:#CBDCF5}.prog i{display:block;height:6px;border-radius:3px;background:#1570EF;width:25%}
+#back{border:0;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--blue);min-height:44px;padding:0 8px 0 0;cursor:pointer}
+h1,h2{margin:0 0 12px;color:var(--navy);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02}
+.step h2{font-size:clamp(34px,4.2vw,52px);line-height:1.06}
+.step>p{margin:0 0 28px;font-size:19px}
+.cars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.list{display:grid;gap:12px}
+.cars button,.list button{background:#fff;border:1.5px solid var(--line);border-radius:16px;font:700 19px "Plus Jakarta Sans",sans-serif;color:var(--navy);cursor:pointer}
+.cars button{padding:18px 14px 16px;display:grid;justify-items:center;gap:8px}
+.cars svg{width:100%;max-width:190px}
+.list button{padding:18px 20px;min-height:64px;text-align:left}
+.cars button:hover,.list button:hover{border-color:#1570EF;background:#F6FAFF}
+.skip{margin-top:12px;border:0;background:none;padding:0;min-height:44px;font:700 17px "Plus Jakarta Sans",sans-serif;color:var(--blue);text-decoration:underline;cursor:pointer}
+.fields{display:grid;gap:16px}
+label{display:block;font-weight:700;color:var(--navy)}
+input{display:block;width:100%;height:54px;margin-top:6px;padding:0 16px;border:1.5px solid #7F91AC;border-radius:12px;background:#fff;color:var(--navy);font:400 17px "Plus Jakarta Sans",sans-serif}
+.go{width:100%;min-height:60px;margin-top:20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 19px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.go:hover{background:var(--navy)}.go:disabled{opacity:.6}
+.step>p.fine{font-size:14.5px;margin:14px 0 0}
+#err{color:#B3261E;font-weight:700;margin:14px 0 0}#err:empty{display:none}
+:is(button,input,a,summary,h1,h2):focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+.qa{background:#fff;padding:64px 0}
+.qa h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-bottom:24px}
+.qa h3{margin:24px 0 4px;color:var(--navy);font-size:20px;line-height:1.3}
+.qa p{margin:0}
+footer{background:var(--navy);color:#C6D3E6;padding:34px 0 42px;font-size:14.5px;line-height:1.6}
+footer p{margin:0 0 8px}footer a{color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(min-width:640px){.cars{grid-template-columns:repeat(4,1fr)}.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.w{padding:0 20px}}
 </style></head><body>
+<header class="w"><a class="logo" href="/"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3v-4l2-5h11l4 5h1v4h-2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M6 12h14"/></svg></i><span>CarFi<b>Max</b></span></a></header>
+<main><form class="w" id="f" novalidate>
+<div class="prog"><button type="button" id="back" hidden>Back</button><div aria-hidden="true"><i id="bar"></i></div><span id="count">1 of 4</span></div>
 
-<header class="top"><div class="w">
-<a class="logo" href="#"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3v-4l2-5h11l4 5h1v4h-2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M6 12h14"/></svg></i><span>CarFi<b>Max</b></span></a>
-<nav aria-label="Main"><a href="#inventory">Shop cars</a><a href="#trade">Trade in</a><a href="#how">How it works</a><a href="#approve">Financing</a></nav>
-<a class="btn" href="#approve">See my options</a>
-</div></header>
-
-<section class="hero" aria-label="Intro"><div class="w">
-<div>
-<p class="over">Shop, trade, and finance online</p>
-<h1>Your next car. Know your options before you walk in.</h1>
-<p class="lead">Tell us what you want to drive, get a quick trade estimate, and we'll follow up with financing options. It takes about two minutes.</p>
-<a class="btn go" href="#approve">See my options</a>
-<div class="find"><form class="search" id="heroSearch" role="search"><input id="hq" placeholder="Search make or model" aria-label="Search make or model"><button class="btn" type="submit">Search</button></form>
-<div class="chips" aria-label="Shop by body type"><button class="chip" data-type="SUV">SUVs</button><button class="chip" data-type="Sedan">Sedans</button><button class="chip" data-type="Truck">Trucks</button><button class="chip" data-type="Sports">Sports</button></div>
-<div class="stats"><div><b>2 minutes</b>to get started</div><div><b>No credit check</b>to fill out the form</div></div></div>
+<div class="step">
+<h1 tabindex="-1">What are you driving next?</h1>
+<p>Tap one. Know your options before you walk into a dealership.</p>
+<div class="cars" data-pick="v"><button type="button" data-v="SUV"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M15 72Q16 46 40 42L62 26Q70 22 130 22L158 40Q186 44 188 66V76H15Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>SUV</button><button type="button" data-v="Sedan"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M14 70Q18 54 46 50L76 32Q100 24 130 32L160 50Q186 54 187 68V76H14Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Sedan</button><button type="button" data-v="Truck"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M12 72V48Q14 40 40 38L60 22H104V44H188V76H12Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Truck</button><button type="button" data-v="Sports"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M10 72Q14 58 50 54L86 38Q112 32 138 40L168 54Q190 58 190 70V76H10Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Sports</button></div>
+<button type="button" class="skip" data-pick="v" data-v="">I don't know yet</button>
 </div>
-<div class="carwrap"><svg class="car" viewBox="0 0 600 300" role="img" aria-label="Car illustration">
-<defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA2FF"/><stop offset="1" stop-color="#1570EF"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1F3A"/><stop offset="1" stop-color="#1D3A66"/></linearGradient></defs>
-<ellipse cx="300" cy="264" rx="250" ry="14" fill="#000" opacity=".35"/>
-<path d="M58 222 Q66 172 150 160 L232 114 Q300 90 382 106 L472 152 Q546 162 552 212 L552 234 L58 234Z" fill="url(#body)"/>
-<path d="M247 122 Q300 102 370 114 L428 152 L217 152Z" fill="url(#glass)"/>
-<path d="M318 106 L322 152" stroke="#5EA2FF" stroke-width="6"/>
-<path d="M120 196 H522" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-<rect x="512" y="182" width="36" height="12" rx="6" fill="#EAF2FF"/><rect x="60" y="190" width="26" height="10" rx="5" fill="#FF5A5F"/>
-<g fill="#0B1220"><circle cx="160" cy="234" r="40"/><circle cx="450" cy="234" r="40"/></g>
-<g fill="#C9D6EA"><circle cx="160" cy="234" r="20"/><circle cx="450" cy="234" r="20"/></g>
-<g fill="#0B1220"><circle cx="160" cy="234" r="7"/><circle cx="450" cy="234" r="7"/></g>
-</svg></div>
+
+<div class="step" hidden>
+<h2 tabindex="-1">What can you spend a month?</h2>
+<p>A ballpark is fine.</p>
+<div class="list" data-pick="b"><button type="button" data-f="b" data-v="Under $400">Under $400</button><button type="button" data-f="b" data-v="$400 to $600">$400 to $600</button><button type="button" data-f="b" data-v="$600 to $800">$600 to $800</button><button type="button" data-f="b" data-v="$800+">More than $800</button></div>
+</div>
+
+<div class="step" hidden>
+<h2 tabindex="-1">How's your credit?</h2>
+<p>A guess is fine. This form doesn't check it.</p>
+<div class="list" data-pick="c"><button type="button" data-f="c" data-v="Excellent (720+)">Excellent, 720 or higher</button><button type="button" data-f="c" data-v="Good (660 to 719)">Good, 660 to 719</button><button type="button" data-f="c" data-v="Fair (600 to 659)">Fair, 600 to 659</button><button type="button" data-f="c" data-v="Rebuilding">Rebuilding</button></div>
+</div>
+
+<div class="step" hidden>
+<h2 tabindex="-1">Where should we send your options?</h2>
+<p>Sending this doesn't check your credit. A lender may check it later, only if you choose to move forward.</p>
+<div class="fields">
+<label>Name<input id="n" required autocomplete="name"></label>
+<label>Phone<input id="p" type="tel" required autocomplete="tel"></label>
+<label>Email<input id="e" type="email" required autocomplete="email"></label>
+</div>
+<input class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="err" role="alert"></p>
+<button class="go" id="next">See my options</button>
+<p class="fine">By tapping See my options, you agree that CarFiMax and its finance partners may call and text you at the number above about your request, including with automated technology and prerecorded messages. Consent is not a condition of purchase. Message and data rates may apply, and message frequency varies. Reply STOP to opt out or HELP for help. Soft credit check only.</p>
+</div>
+
+<div class="step" hidden>
+<h2 tabindex="-1">You're in.</h2>
+<p>We'll reach out with options that fit what you told us. Don't sign anything at a dealership until you've seen them.</p>
+</div>
+</form></main>
+
+<section class="qa"><div class="w">
+<h2>Car financing questions</h2>
+<h3>Will this hurt my credit?</h3><p>No. Answering these questions doesn't touch your credit. A lender may check it later, only if you choose to move forward.</p>
+<h3>Can I get options with bad credit?</h3><p>You can ask with any credit history, including rebuilding or first time buyers. Approval is up to the lender.</p>
+<h3>Do you sell cars?</h3><p>No. We help you look at financing before you shop, so you know what you're working with when you get there.</p>
 </div></section>
-
-<div class="trust"><div class="w">
-<div><b>No credit hit to start</b><span>Filling out the form doesn't touch your score.</span></div>
-<div><b>Trade estimate in seconds</b><span>Enter the year, miles, and condition for a ballpark.</span></div>
-<div><b>No obligation</b><span>Look at your options and decide from there.</span></div>
-</div></div>
-
-<section id="inventory"><div class="w lot">
-<div class="side">
-<div class="head"><h2>Sample cars to get you started</h2><p>These are examples, not cars for sale. Pick one close to what you want and we'll use it as a starting point.</p></div>
-<div class="filters">
-<button class="ftab" data-f="" aria-pressed="true">All</button><button class="ftab" data-f="SUV" aria-pressed="false">SUV</button><button class="ftab" data-f="Sedan" aria-pressed="false">Sedan</button><button class="ftab" data-f="Truck" aria-pressed="false">Truck</button><button class="ftab" data-f="Sports" aria-pressed="false">Sports</button>
-</div>
-<div class="filters">
-<select id="fMax" aria-label="Max price"><option value="999999">Any price</option><option value="25000">Under $25k</option><option value="40000">Under $40k</option><option value="60000">Under $60k</option></select>
-<input class="f" id="fQ" placeholder="Search make or model" aria-label="Search inventory">
-</div>
-<article class="feat" id="feat"></article>
-</div>
-<div>
-<div class="rows" id="inv"></div>
-<p class="note">Sample cars and prices only. None of these are for sale.</p>
-</div></div></section>
-
-<section id="how"><div class="w how">
-<div><h2>Car shopping, minus the runaround</h2></div>
-<div class="steps3">
-<div><h3>Find your car</h3><p>Pick a sample close to what you want, or just tell us the make and model.</p></div>
-<div><h3>Value your trade</h3><p>Get a quick ballpark now.</p></div>
-<div><h3>See your options</h3><p>Answer a few questions. That part doesn't touch your credit. A lender may check your credit later, only if you choose to move forward.</p></div>
-</div></div></section>
-
-<section class="band" id="trade"><div class="w two">
-<div><h2>Find out what your trade is worth</h2><p>Enter a few details for a quick ballpark. It's only an estimate. The real number depends on an inspection.</p></div>
-<div class="box">
-<div class="row3"><div><label for="tY">Year</label><select id="tY"></select></div><div><label for="tM">Miles</label><input id="tM" type="number" inputmode="numeric" value="60000"></div><div><label for="tC">Condition</label><select id="tC"><option value="1.1">Excellent</option><option value="1" selected>Good</option><option value=".85">Fair</option><option value=".65">Rough</option></select></div></div>
-<div class="est"><small>Estimated trade value</small><b id="tOut">$0</b><small>Estimate only. Final offer after inspection.</small></div>
-</div></div></section>
-
-<section id="approve"><div class="w two">
-<div><h2>See your financing options</h2><p style="color:var(--mut)">Three quick steps. Answering them doesn't touch your credit.</p>
-<ul class="checks">
-<li><div><b>Any credit history</b><span>Great credit, rebuilding, or first time buyer, you can ask. Approval is up to the lender.</span></div></li>
-<li><div><b>Know before you go</b><span>Talk through your options before you sit down with a salesperson.</span></div></li>
-<li><div><b>Your call</b><span>No hard credit pull unless you decide to move forward.</span></div></li>
-</ul></div>
-<form class="box" id="f" novalidate>
-<div class="prog"><i class="on"></i><i></i><i></i></div>
-<div id="s"></div>
-<div class="acts"><button type="button" class="btn ghost" id="back">Back</button><button class="btn" id="next">Next</button></div>
-</form></div></section>
-
 <footer><div class="w">
-<a class="logo" href="#"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3v-4l2-5h11l4 5h1v4h-2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M6 12h14"/></svg></i><span>CarFi<b>Max</b></span></a>
-<p>All financing is subject to credit approval and lender terms. Payments and rates vary by credit profile, term, down payment, and vehicle. Prices exclude tax, title, license, and dealer documentation fees where applicable. Vehicles shown are examples and are not for sale. Trade values are estimates until the vehicle is inspected.</p>
+<p>CarFiMax is not a lender and does not make credit decisions. We may be paid when we connect you with a lender or finance partner. All financing is subject to credit approval and lender terms. Payments and rates vary by credit profile, term, down payment, and vehicle.</p>
+<p><a href="/privacy.html">Privacy policy</a></p>
 </div></footer>
-<div class="sticky"><a class="btn" href="#approve">See my options</a></div>
-
 <script>{
-const cars=[["2023 Toyota RAV4 XLE","SUV",29900,"24k mi","RAV4"],["2022 Honda Accord Sport","Sedan",26400,"31k mi","Accord"],["2021 Ford F-150 XLT","Truck",37800,"42k mi","F-150"],["2020 Chevrolet Corvette","Sports",62900,"12k mi","Corvette"],["2023 Hyundai Tucson","SUV",24900,"18k mi","Tucson"],["2022 Tesla Model 3","Sedan",31500,"27k mi","Model 3"],["2021 Ram 1500 Big Horn","Truck",35900,"39k mi","Ram 1500"],["2022 Ford Mustang GT","Sports",38900,"15k mi","Mustang"]];
-const col={SUV:"#1570EF",Sedan:"#0B1F3A",Truck:"#5A6B85",Sports:"#FF5A5F"};
-const shape={SUV:"M15 72Q16 46 40 42L62 26Q70 22 130 22L158 40Q186 44 188 66V76H15Z",Sedan:"M14 70Q18 54 46 50L76 32Q100 24 130 32L160 50Q186 54 187 68V76H14Z",Truck:"M12 72V48Q14 40 40 38L60 22H104V44H188V76H12Z",Sports:"M10 72Q14 58 50 54L86 38Q112 32 138 40L168 54Q190 58 190 70V76H10Z"};
-const pic=c=>`<svg viewBox="0 0 200 92" width="78%" aria-hidden="true"><ellipse cx="100" cy="86" rx="82" ry="5" fill="#0B1F3A" opacity=".12"/><path d="${shape[c]}" fill="${col[c]}"/><circle cx="52" cy="76" r="13" fill="#0B1220"/><circle cx="150" cy="76" r="13" fill="#0B1220"/><circle cx="52" cy="76" r="5" fill="#C9D6EA"/><circle cx="150" cy="76" r="5" fill="#C9D6EA"/></svg>`;
-const $=id=>document.getElementById(id),usd=n=>"$"+Math.round(n).toLocaleString();
-const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let type="";
-function setType(t){type=t;document.querySelectorAll(".ftab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===t));inv()}
-function inv(){const m=+$("fMax").value,q=$("fQ").value.toLowerCase();
-const list=cars.filter(c=>(!type||c[1]==type)&&c[2]<=m&&c[0].toLowerCase().includes(q)),[top,...rest]=list;
-const car=c=>`<div class="pic">${pic(c[1])}</div>`,info=c=>`<h3>${c[0]}</h3><div class="price">${usd(c[2])}</div><div class="meta">Example · ${c[1]} · ${c[3]}</div><a class="btn" href="#approve" data-car="${c[0]}">See ${c[4]} options</a>`;
-$("feat").hidden=!top;$("feat").innerHTML=top?car(top)+`<div class="in">${info(top)}</div>`:"";
-$("inv").hidden=!!top&&!rest.length;$("inv").innerHTML=top?rest.map(c=>`<article class="row">${car(c)}${info(c)}</article>`).join(""):`<p class="none">No matches. Try a different filter.</p>`}
-document.querySelectorAll(".ftab").forEach(b=>b.addEventListener("click",()=>setType(b.dataset.f)));
-["fMax","fQ"].forEach(i=>$(i).addEventListener("input",inv));inv();
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{setType(b.dataset.type);$("inventory").scrollIntoView()}));
-$("heroSearch").addEventListener("submit",e=>{e.preventDefault();$("fQ").value=$("hq").value;setType("");$("inventory").scrollIntoView()});
-let pick="";$("inventory").addEventListener("click",e=>{const a=e.target.closest("[data-car]");if(a){pick=a.dataset.car;st=0;draw()}});
-const yr=new Date().getFullYear();$("tY").innerHTML=Array.from({length:15},(_,i)=>`<option>${yr-i}</option>`).join("");
-function trade(){const age=yr-+$("tY").value,mi=+$("tM").value||0;let v=34000*Math.pow(.86,age)-mi*.06;v=Math.max(800,v*+$("tC").value);$("tOut").textContent=usd(v*.9)+" to "+usd(v*1.05)}
-["tY","tM","tC"].forEach(i=>$(i).addEventListener("input",trade));trade();
-let st=0;const d={};
-const S=[()=>`<h3>What are you shopping for?</h3><label for="v">Vehicle</label><input id="v" value="${esc(pick)}" placeholder="Any vehicle"><label for="b">Budget per month</label><select id="b"><option>Under $400</option><option>$400 to $600</option><option>$600 to $800</option><option>$800+</option></select>`,
-()=>`<h3>Quick credit picture</h3><label for="c">Credit estimate</label><select id="c"><option>Excellent (720+)</option><option>Good (660 to 719)</option><option>Fair (600 to 659)</option><option>Rebuilding</option></select><label for="i">Monthly income</label><input id="i" type="number" inputmode="numeric" placeholder="5000">`,
-()=>`<h3>Where should we send your options?</h3><label for="n">Name</label><input id="n" required autocomplete="name"><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"><label for="e">Email</label><input id="e" type="email" required autocomplete="email"><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><p class="fine" id="err" role="alert" style="color:#C0362C;display:none"></p><p class="fine">By tapping See my options, you agree that CarFiMax and its finance partners may call and text you at the number above about your request, including with automated technology and prerecorded messages. Consent is not a condition of purchase. Message and data rates may apply, and message frequency varies. Reply STOP to opt out or HELP for help. Soft credit check only.</p>`,
-()=>`<h3>You're in.</h3><p style="color:var(--mut)">Thanks ${d.n||""}. A finance specialist will reach out shortly with your options${d.v?" for the "+d.v:""}.</p>`];
-function draw(){$("s").innerHTML=S[st]();document.querySelectorAll(".prog i").forEach((x,i)=>x.classList.toggle("on",i<=st));$("back").style.display=st&&st<3?"":"none";$("next").style.display=st<3?"":"none";$("next").textContent=st==2?"See my options":"Next"}
-const raw={};
+const $=id=>document.getElementById(id),raw={v:"",b:"",c:"",i:""},cars=[];
+const steps=[...document.querySelectorAll(".step")];let st=0;
+function show(n){st=n;steps.forEach((s,i)=>s.hidden=i!==n);document.querySelector(".prog").hidden=n>3;$("back").hidden=!n;$("bar").style.width=(n+1)*25+"%";$("count").textContent=(n+1)+" of 4";scrollTo(0,0);steps[n].querySelector("h1,h2").focus({preventScroll:true})}
+$("f").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;raw[b.closest("[data-pick]").dataset.pick]=b.dataset.v;show(st+1)});
+$("back").addEventListener("click",()=>show(st-1));
 async function send(){const car=cars.find(c=>c[0]===raw.v);const r=await fetch("https://pipe.carfimax.com/api/public/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:raw.n,phone:raw.p,email:raw.e,website:raw.hp,vehicle:raw.v,price:car?car[2]:0,budget:raw.b,credit:raw.c,income:raw.i,consent:"2026-12-13"})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.")}
-$("f").addEventListener("submit",async e=>{e.preventDefault();const bad=[...$("s").querySelectorAll("[required]")].find(x=>!x.checkValidity());if(bad){bad.reportValidity();return}$("s").querySelectorAll("input,select").forEach(x=>{raw[x.id]=x.value.trim();d[x.id]=esc(x.value)});
-if(st==2){const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.style.display="none";try{await send()}catch(x){er.textContent=x.message;er.style.display="block";b.disabled=false;b.textContent="See my options";return}b.disabled=false}
-st++;draw()});
-$("back").addEventListener("click",()=>{st--;draw()});draw();
-if("IntersectionObserver" in window){const seen=new Set,o=new IntersectionObserver(l=>{l.forEach(e=>seen[e.isIntersecting?"add":"delete"](e.target));document.querySelector(".sticky").hidden=seen.size>0});o.observe($("f"));o.observe(document.querySelector(".go"))}
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(st!==3)return;const bad=[...steps[3].querySelectorAll("[required]")].find(x=>!x.checkValidity());if(bad){bad.reportValidity();return}
+["n","p","e","hp"].forEach(k=>raw[k]=$(k).value.trim());const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.textContent="";
+try{await send();show(4)}catch(x){er.textContent=x instanceof TypeError?"That didn't go through. Check your connection and try again.":x.message}b.disabled=false;b.textContent="See my options"});
 }</script></body></html>

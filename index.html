@@ -7,53 +7,54 @@
 <meta property="og:description" content="Tell us what you want to drive, what you can spend, and roughly where your credit is. We follow up with financing options. Starting doesn't check your credit.">
 <meta property="og:url" content="https://carfimax.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CarFiMax", "url": "https://carfimax.com/", "description": "Tell us what you want to drive, what you can spend, and roughly where your credit is. We follow up with financing options. Starting doesn't check your credit."}</script>
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#2E2E2E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://pipe.carfimax.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* One question at a time. Text: 15 17 20, headings 40 to 68. Corners: 16 for choices, full for the button. */
-:root{--navy:#0B1F3A;--blue:#0F5FD0;--sky:#EAF2FF;--mut:#43536A;--line:#CBD6E6}
+/* Grays only, dark to light. White is for things people tap or type in, and text on dark. */
+:root{--ink:#1C1C1C;--strong:#2E2E2E;--text:#4A4A4A;--mid:#666666;--line:#CFCFCF;--page:#E9E9E9;--band:#F7F7F7}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--sky);color:var(--mut);font:400 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .w{max-width:908px;margin:auto;padding:0 24px}
 header.w{max-width:none;min-height:76px;display:flex;align-items:center}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--navy)}
-.logo i{width:38px;height:38px;border-radius:11px;background:#1570EF;display:grid;place-items:center}
-.logo span b{color:var(--blue)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{width:38px;height:38px;border-radius:11px;background:var(--strong);display:grid;place-items:center}
+.logo span b{color:var(--mid)}
 main{padding:16px 0 72px}
 #f{min-height:560px}
 .prog{display:flex;align-items:center;gap:14px;min-height:44px;margin-bottom:20px;font-size:15px}
-.prog div{flex:1;height:6px;border-radius:3px;background:#CBDCF5}.prog i{display:block;height:6px;border-radius:3px;background:#1570EF;width:25%}
-#back{border:0;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--blue);min-height:44px;padding:0 8px 0 0;cursor:pointer}
-h1,h2{margin:0 0 12px;color:var(--navy);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.prog div{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i{display:block;height:6px;border-radius:3px;background:var(--strong);width:25%}
+#back{border:0;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--strong);min-height:44px;padding:0 8px 0 0;cursor:pointer}
+h1,h2{margin:0 0 12px;color:var(--ink);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02}
 .step h2{font-size:clamp(34px,4.2vw,52px);line-height:1.06}
 .step>p{margin:0 0 28px;font-size:19px}
 .cars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .list{display:grid;gap:12px}
-.cars button,.list button{background:#fff;border:1.5px solid var(--line);border-radius:16px;font:700 19px "Plus Jakarta Sans",sans-serif;color:var(--navy);cursor:pointer}
+.cars button,.list button{background:#fff;border:1.5px solid var(--line);border-radius:16px;font:700 19px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
 .cars button{padding:18px 14px 16px;display:grid;justify-items:center;gap:8px}
 .cars svg{width:100%;max-width:190px}
 .list button{padding:18px 20px;min-height:64px;text-align:left}
-.cars button:hover,.list button:hover{border-color:#1570EF;background:#F6FAFF}
-.skip{margin-top:12px;border:0;background:none;padding:0;min-height:44px;font:700 17px "Plus Jakarta Sans",sans-serif;color:var(--blue);text-decoration:underline;cursor:pointer}
+.cars button:hover,.list button:hover{border-color:var(--strong);background:var(--band)}
+.skip{margin-top:12px;border:0;background:none;padding:0;min-height:44px;font:700 17px "Plus Jakarta Sans",sans-serif;color:var(--strong);text-decoration:underline;cursor:pointer}
 .fields{display:grid;gap:16px}
-label{display:block;font-weight:700;color:var(--navy)}
-input{display:block;width:100%;height:54px;margin-top:6px;padding:0 16px;border:1.5px solid #7F91AC;border-radius:12px;background:#fff;color:var(--navy);font:400 17px "Plus Jakarta Sans",sans-serif}
-.go{width:100%;min-height:60px;margin-top:20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 19px "Plus Jakarta Sans",sans-serif;cursor:pointer}
-.go:hover{background:var(--navy)}.go:disabled{opacity:.6}
+label{display:block;font-weight:700;color:var(--ink)}
+input{display:block;width:100%;height:54px;margin-top:6px;padding:0 16px;border:1.5px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);font:400 17px "Plus Jakarta Sans",sans-serif}
+.go{width:100%;min-height:60px;margin-top:20px;border:0;border-radius:999px;background:var(--strong);color:#fff;font:700 19px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.go:hover{background:var(--text)}.go:disabled{opacity:.6}
 .step>p.fine{font-size:14.5px;margin:14px 0 0}
-#err{color:#B3261E;font-weight:700;margin:14px 0 0}#err:empty{display:none}
-:is(button,input,a,summary,h1,h2):focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#err{color:var(--ink);font-weight:700;margin:14px 0 0;padding-left:12px;border-left:4px solid var(--ink)}#err:empty{display:none}
+:is(button,input,a,summary,h1,h2):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 h1:focus,h2:focus{outline:none}
-.qa{background:#fff;padding:64px 0}
+.qa{background:var(--band);padding:64px 0}
 .qa h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-bottom:24px}
-.qa h3{margin:24px 0 4px;color:var(--navy);font-size:20px;line-height:1.3}
+.qa h3{margin:24px 0 4px;color:var(--ink);font-size:20px;line-height:1.3}
 .qa p{margin:0}
-footer{background:var(--navy);color:#C6D3E6;padding:34px 0 42px;font-size:14.5px;line-height:1.6}
+footer{background:var(--strong);color:var(--line);padding:34px 0 42px;font-size:14.5px;line-height:1.6}
 footer p{margin:0 0 8px}footer a{color:#fff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(min-width:640px){.cars{grid-template-columns:repeat(4,1fr)}.fields{grid-template-columns:1fr 1fr}}
@@ -66,7 +67,7 @@ footer p{margin:0 0 8px}footer a{color:#fff}
 <div class="step">
 <h1 tabindex="-1">What are you driving next?</h1>
 <p>Tap one. Know your options before you walk into a dealership.</p>
-<div class="cars" data-pick="v"><button type="button" data-v="SUV"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M15 72Q16 46 40 42L62 26Q70 22 130 22L158 40Q186 44 188 66V76H15Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>SUV</button><button type="button" data-v="Sedan"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M14 70Q18 54 46 50L76 32Q100 24 130 32L160 50Q186 54 187 68V76H14Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Sedan</button><button type="button" data-v="Truck"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M12 72V48Q14 40 40 38L60 22H104V44H188V76H12Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Truck</button><button type="button" data-v="Sports"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M10 72Q14 58 50 54L86 38Q112 32 138 40L168 54Q190 58 190 70V76H10Z" fill="#1570EF"/><g fill="#0B1F3A"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CBD6E6"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Sports</button></div>
+<div class="cars" data-pick="v"><button type="button" data-v="SUV"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M15 72Q16 46 40 42L62 26Q70 22 130 22L158 40Q186 44 188 66V76H15Z" fill="#666666"/><g fill="#1C1C1C"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CFCFCF"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>SUV</button><button type="button" data-v="Sedan"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M14 70Q18 54 46 50L76 32Q100 24 130 32L160 50Q186 54 187 68V76H14Z" fill="#666666"/><g fill="#1C1C1C"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CFCFCF"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Sedan</button><button type="button" data-v="Truck"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M12 72V48Q14 40 40 38L60 22H104V44H188V76H12Z" fill="#666666"/><g fill="#1C1C1C"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CFCFCF"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Truck</button><button type="button" data-v="Sports"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M10 72Q14 58 50 54L86 38Q112 32 138 40L168 54Q190 58 190 70V76H10Z" fill="#666666"/><g fill="#1C1C1C"><circle cx="52" cy="76" r="13"/><circle cx="150" cy="76" r="13"/></g><g fill="#CFCFCF"><circle cx="52" cy="76" r="5"/><circle cx="150" cy="76" r="5"/></g></svg>Sports</button></div>
 <button type="button" class="skip" data-pick="v" data-v="">I don't know yet</button>
 </div>
 

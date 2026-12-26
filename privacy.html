@@ -6,53 +6,54 @@
 <meta property="og:title" content="Privacy Policy | CarFiMax">
 <meta property="og:description" content="What CarFiMax collects when you ask about car financing, who sees it, and how to have it deleted.">
 <meta property="og:url" content="https://carfimax.com/privacy.html">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#2E2E2E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* One question at a time. Text: 15 17 20, headings 40 to 68. Corners: 16 for choices, full for the button. */
-:root{--navy:#0B1F3A;--blue:#0F5FD0;--sky:#EAF2FF;--mut:#43536A;--line:#CBD6E6}
+/* Grays only, dark to light. White is for things people tap or type in, and text on dark. */
+:root{--ink:#1C1C1C;--strong:#2E2E2E;--text:#4A4A4A;--mid:#666666;--line:#CFCFCF;--page:#E9E9E9;--band:#F7F7F7}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--sky);color:var(--mut);font:400 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .w{max-width:908px;margin:auto;padding:0 24px}
 header.w{max-width:none;min-height:76px;display:flex;align-items:center}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--navy)}
-.logo i{width:38px;height:38px;border-radius:11px;background:#1570EF;display:grid;place-items:center}
-.logo span b{color:var(--blue)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{width:38px;height:38px;border-radius:11px;background:var(--strong);display:grid;place-items:center}
+.logo span b{color:var(--mid)}
 main{padding:16px 0 72px}
 #f{min-height:560px}
 .prog{display:flex;align-items:center;gap:14px;min-height:44px;margin-bottom:20px;font-size:15px}
-.prog div{flex:1;height:6px;border-radius:3px;background:#CBDCF5}.prog i{display:block;height:6px;border-radius:3px;background:#1570EF;width:25%}
-#back{border:0;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--blue);min-height:44px;padding:0 8px 0 0;cursor:pointer}
-h1,h2{margin:0 0 12px;color:var(--navy);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.prog div{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i{display:block;height:6px;border-radius:3px;background:var(--strong);width:25%}
+#back{border:0;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--strong);min-height:44px;padding:0 8px 0 0;cursor:pointer}
+h1,h2{margin:0 0 12px;color:var(--ink);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02}
 .step h2{font-size:clamp(34px,4.2vw,52px);line-height:1.06}
 .step>p{margin:0 0 28px;font-size:19px}
 .cars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .list{display:grid;gap:12px}
-.cars button,.list button{background:#fff;border:1.5px solid var(--line);border-radius:16px;font:700 19px "Plus Jakarta Sans",sans-serif;color:var(--navy);cursor:pointer}
+.cars button,.list button{background:#fff;border:1.5px solid var(--line);border-radius:16px;font:700 19px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
 .cars button{padding:18px 14px 16px;display:grid;justify-items:center;gap:8px}
 .cars svg{width:100%;max-width:190px}
 .list button{padding:18px 20px;min-height:64px;text-align:left}
-.cars button:hover,.list button:hover{border-color:#1570EF;background:#F6FAFF}
-.skip{margin-top:12px;border:0;background:none;padding:0;min-height:44px;font:700 17px "Plus Jakarta Sans",sans-serif;color:var(--blue);text-decoration:underline;cursor:pointer}
+.cars button:hover,.list button:hover{border-color:var(--strong);background:var(--band)}
+.skip{margin-top:12px;border:0;background:none;padding:0;min-height:44px;font:700 17px "Plus Jakarta Sans",sans-serif;color:var(--strong);text-decoration:underline;cursor:pointer}
 .fields{display:grid;gap:16px}
-label{display:block;font-weight:700;color:var(--navy)}
-input{display:block;width:100%;height:54px;margin-top:6px;padding:0 16px;border:1.5px solid #7F91AC;border-radius:12px;background:#fff;color:var(--navy);font:400 17px "Plus Jakarta Sans",sans-serif}
-.go{width:100%;min-height:60px;margin-top:20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 19px "Plus Jakarta Sans",sans-serif;cursor:pointer}
-.go:hover{background:var(--navy)}.go:disabled{opacity:.6}
+label{display:block;font-weight:700;color:var(--ink)}
+input{display:block;width:100%;height:54px;margin-top:6px;padding:0 16px;border:1.5px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);font:400 17px "Plus Jakarta Sans",sans-serif}
+.go{width:100%;min-height:60px;margin-top:20px;border:0;border-radius:999px;background:var(--strong);color:#fff;font:700 19px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.go:hover{background:var(--text)}.go:disabled{opacity:.6}
 .step>p.fine{font-size:14.5px;margin:14px 0 0}
-#err{color:#B3261E;font-weight:700;margin:14px 0 0}#err:empty{display:none}
-:is(button,input,a,summary,h1,h2):focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#err{color:var(--ink);font-weight:700;margin:14px 0 0;padding-left:12px;border-left:4px solid var(--ink)}#err:empty{display:none}
+:is(button,input,a,summary,h1,h2):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 h1:focus,h2:focus{outline:none}
-.qa{background:#fff;padding:64px 0}
+.qa{background:var(--band);padding:64px 0}
 .qa h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-bottom:24px}
-.qa h3{margin:24px 0 4px;color:var(--navy);font-size:20px;line-height:1.3}
+.qa h3{margin:24px 0 4px;color:var(--ink);font-size:20px;line-height:1.3}
 .qa p{margin:0}
-footer{background:var(--navy);color:#C6D3E6;padding:34px 0 42px;font-size:14.5px;line-height:1.6}
+footer{background:var(--strong);color:var(--line);padding:34px 0 42px;font-size:14.5px;line-height:1.6}
 footer p{margin:0 0 8px}footer a{color:#fff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(min-width:640px){.cars{grid-template-columns:repeat(4,1fr)}.fields{grid-template-columns:1fr 1fr}}
@@ -67,7 +68,7 @@ footer p{margin:0 0 8px}footer a{color:#fff}
 <h3>Who we share it with</h3><p>Lenders and finance partners who can help with your request, and the companies that run our website, email, texting, and lead system. We may be paid when we connect you with a lender or finance partner. We don't sell or share your mobile number or texting consent with third parties for their own marketing.</p>
 <h3>Calls and texts</h3><p>If you send us the form, you agree to calls and texts about your request, as described on the form. Consent isn't a condition of purchase. Reply STOP to stop texts or HELP for help. Message and data rates may apply.</p>
 <h3>How long we keep it</h3><p>As long as we need it to help you and to meet our legal record keeping duties.</p>
-<h3>Your choices</h3><p>You can ask to see, correct, or delete what we have about you. Email <a href="mailto:mdeshazo@mykoal.com" style="color:var(--blue)">mdeshazo@mykoal.com</a> and we'll take care of it. Depending on your state, you may have more rights.</p>
+<h3>Your choices</h3><p>You can ask to see, correct, or delete what we have about you. Email <a href="mailto:mdeshazo@mykoal.com" style="color:var(--strong)">mdeshazo@mykoal.com</a> and we'll take care of it. Depending on your state, you may have more rights.</p>
 <h3>Children</h3><p>This site isn't for anyone under 18, and we don't knowingly collect their information.</p>
 </div></section>
 <footer><div class="w">

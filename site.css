@@ -1,0 +1,29 @@
+/* CarFiMax. Grays only, dark to light. White is for things people tap or type in, and text on dark. */
+:root{--ink:#1C1C1C;--strong:#2E2E2E;--text:#4A4A4A;--mid:#666;--line:#CFCFCF;--page:#E9E9E9;--band:#F7F7F7;--body:#8a8a8a;--glass:#2b2b2b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select{font-family:inherit}
+.w{width:100%;max-width:1180px;margin:auto;padding:0 24px}
+h1,h2,h3{margin:0 0 12px;color:var(--ink);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.03}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.015em}
+:is(button,input,select,a,summary,h1,h2):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:is(h1,h2):focus{outline:none}
+.top{display:flex;align-items:center;min-height:76px}
+.logo{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:800;font-size:23px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo svg{width:38px;height:38px;padding:7px;border-radius:11px;background:var(--strong)}
+.logo b{color:var(--mid)}
+.nav{margin-left:auto;display:flex;align-items:center;min-height:44px;color:var(--strong);font-weight:700}
+.go{display:grid;place-items:center;width:100%;min-height:58px;padding:0 26px;border:0;border-radius:999px;background:var(--strong);color:#fff;font-weight:700;font-size:18px;text-decoration:none;text-align:center;cursor:pointer}
+.go:hover{background:#000}.go:disabled{opacity:.6}
+.fine{font-size:14.5px}
+footer{background:var(--ink);color:var(--line);padding:40px 0 48px;font-size:14.5px;line-height:1.6}
+footer p{margin:0 0 12px;max-width:90ch}footer a{display:inline-block;padding:10px 18px 10px 0;color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles :is(a,button){display:grid;justify-items:center;gap:6px;padding:16px 12px 14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;color:var(--ink);font-weight:700;font-size:18px;text-align:center;text-decoration:none;cursor:pointer}
+.tiles :is(a,button):hover{border-color:var(--strong);background:var(--band)}
+.tiles svg{width:100%;max-width:170px;aspect-ratio:8/3}
+@media(max-width:480px){.w{padding:0 18px}}
+@media(prefers-reduced-motion:no-preference){.go,.tiles *,.list *{transition:background .15s,border-color .15s}}

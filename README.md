@@ -1,6 +1,8 @@
 # CarFiMax
 
-Car financing funnel: four taps and a contact form. Static, no build step. `index.html` is the funnel, `privacy.html` is the privacy policy.
+Car financing funnel: four taps and a contact form. Static, no build step. `index.html` is the funnel, `privacy.html` is the privacy policy. `site.css` holds the shared look, `cars.svg` the car drawings, `share.png` the link preview picture.
+
+The real address is `https://www.carfimax.com`. The address without www redirects there.
 
 Leads post to `https://pipe.carfimax.com/api/public/lead`. The consent wording is stored there by version, so change both together.
 

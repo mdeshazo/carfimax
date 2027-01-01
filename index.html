@@ -29,7 +29,7 @@
 #f{background:#262626f2;color:#dedede;border:1px solid #ffffff1f;border-radius:24px;padding:22px 28px 28px;box-shadow:0 24px 60px #0009}
 #f :is(h2,h3,label,#back,.skip,#err){color:#fff}#f #err{border-color:#fff}
 #f .go{background:#fff;color:var(--ink)}#f .go:hover{background:var(--line)}#f .list a{border-radius:999px;padding-inline:26px}
-#f :is(#back,.skip,.go,input,.opts button,.list a,h2):focus-visible{outline-color:#fff}
+#f :is(#back,.skip,.go,input,.opts button,.list a,.picks a,h2):focus-visible{outline-color:#fff}
 .tick{display:grid;place-items:center;width:60px;height:60px;margin:6px 0 20px;border-radius:50%;background:#fff}.tick svg{width:28px}
 .prog{margin-bottom:18px;font-size:15px}.ph{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;color:#fff}
 .seg{display:flex;gap:7px;margin:0;padding:0;list-style:none}.seg li{flex:1;display:grid;gap:7px;justify-items:center;font-size:13px;font-weight:700;color:#b5b5b5}
@@ -53,6 +53,11 @@
 .row{display:flex;align-items:center;gap:18px;margin-top:16px}.row .go{flex:1}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fit{margin:0 0 4px;padding:4px 20px;border-radius:16px;background:#111}.fit div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #ffffff24}.fit div:first-child{border:0}.fit dt{color:#c9c9c9}.fit dd{margin:0;color:#fff;font-weight:700;text-align:right}
+.stop{margin-top:22px;padding-top:2px;border-top:1px solid #ffffff2e}.stop p{margin:0 0 14px}.stop .fine{margin:12px 0 0}#stoperr{color:#fff;font-weight:700}#stoperr:empty{display:none}#booked{margin-top:22px;font-size:17px}
+select{display:block;width:100%;height:54px;margin-top:5px;padding:0 12px;border:1.5px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);font-size:17px}#f select:focus-visible{outline-color:#fff}
+.next ol{margin:6px 0 0;padding-left:20px}.next li{padding:3px 0}.step>p.wait{margin:16px 0 0}
+.picks{display:grid;gap:10px;margin-bottom:14px}.picks a{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:8px;background:#fff;border-radius:16px;color:var(--text);font-size:15px;line-height:1.35;text-decoration:none}.picks a:hover{background:var(--page)}
+.picks img{display:block;width:118px;aspect-ratio:394/241;object-fit:cover;border-radius:10px;background:var(--line)}.picks b{display:block;color:var(--ink);font-size:16.5px}#mine .fine{margin:14px 0 0}
 .skip{margin-top:8px;border:0;background:none;padding:0;min-height:44px;font-weight:700;font-size:17px;color:var(--strong);text-decoration:underline;cursor:pointer}
 label{display:block;margin-bottom:14px;font-weight:700;color:var(--ink)}
 input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:1.5px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);font-size:17px}
@@ -113,8 +118,18 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 <p class="fine">By tapping See my options, you agree that CarFiMax and its finance partners may call and text you at the number above about your request, including with automated technology and prerecorded messages. Consent is not a condition of purchase. Message and data rates may apply, and message frequency varies. Reply STOP to opt out or HELP for help.</p></div>
 <div class="step" hidden>
 <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19.5 7"/></svg></span>
-<h2 tabindex="-1">You're in.</h2>
-<p>We'll reach out with options that fit what you told us. Don't sign anything at a dealership until you've seen them.</p>
+<h2 tabindex="-1" id="in">You're in.</h2>
+<p>We got your answers.</p>
+<div class="calm next"><b>What happens next</b><ol><li>We look over what you told us.</li><li>We call or text you about your options.</li><li>You decide. A lender only checks your credit if you choose to move forward.</li></ol></div>
+<p class="wait">Don't sign anything at a dealership until you've seen your options.</p>
+<div class="stop" id="stop"><h3>Hey, schedule a time to stop in.</h3><p>Pick what works for you. We'll reach out to confirm the time and where to go.</p>
+<div class="two"><label>Day<select id="day"></select></label><label>Time<select id="time"><option>11am</option><option>1pm</option><option>3pm</option><option>4pm</option></select></label></div>
+<label id="againbox" hidden>Mobile phone<input id="again" type="tel" autocomplete="tel"></label>
+<p id="stoperr" role="alert"></p><button type="button" class="go" id="book">Request this time</button><p class="fine">This is a request. It isn't booked until we confirm it with you.</p></div>
+<div class="calm" id="booked" role="status" tabindex="-1" hidden></div>
+<div id="mine" hidden><h3 id="minehead"></h3><div class="picks" id="picks"></div><a class="go" id="all"></a>
+<p class="fine">Earnhardt Auto Centers, an Arizona dealer group, sells these cars and sets the prices. Prices include its $699 doc fee. Tax, title, and license are extra. Availability can change. CarFiMax isn't part of Earnhardt.</p></div>
+<div id="theirs">
 <h3>Shop used cars while you wait</h3>
 <div class="list" id="shop">
 <a data-for="SUV" href="https://www.nobull.com/used-vehicles/used-suvs/" target="_blank" rel="noopener">Used SUVs at Earnhardt</a>
@@ -122,7 +137,7 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 <a href="https://www.nobull.com/used-vehicles/" target="_blank" rel="noopener">All used cars at Earnhardt</a>
 </div>
 <p class="fine">These links open nobull.com, the website of Earnhardt Auto Centers, an Arizona dealer group. The cars, prices, and availability are theirs. CarFiMax isn't part of Earnhardt.</p>
-</div>
+</div></div>
 </form></main></div>
 
 <section class="band how"><div class="w"><h2>How it works</h2><ol>
@@ -131,7 +146,7 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 <li><h3>Shop with a number in mind</h3><p>Walk into the dealership knowing your budget, so nothing catches you off guard.</p></li>
 </ol></div></section>
 <section class="band lot"><div class="w"><div><h2>Need the car too?</h2><p>Earnhardt Auto Centers, an Arizona dealer group, has used SUVs, trucks, and cars for sale. They set the prices and sell the cars. CarFiMax isn't part of Earnhardt.</p><a class="go" href="/used.html">Shop used cars</a></div><div class="pair"><svg aria-hidden="true"><use href="/cars.svg#truck"/></svg><svg aria-hidden="true"><use href="/cars.svg#sedan"/></svg></div></div></section>
-<section class="band qa"><div class="w"><h2>Car financing questions</h2><div><details open><summary>Will this hurt my credit?</summary><p>No. Answering these questions doesn't touch your credit. A lender may check it later, only if you choose to move forward.</p></details><details><summary>Can I get options with bad credit?</summary><p>You can ask with any credit history, including rebuilding or first time buyers. Approval is up to the lender.</p></details><details><summary>Do you sell cars?</summary><p>No. We help you look at financing before you shop, so you know what you're working with when you get there.</p></details><details><summary>Where are the used cars?</summary><p>At Earnhardt Auto Centers, an Arizona dealer group. When you finish the form, we link you to their used SUVs, their used trucks, or <a href="https://www.nobull.com/used-vehicles/" target="_blank" rel="noopener">everything used they have</a>. They set the prices and sell the cars. CarFiMax isn't part of Earnhardt.</p></details></div></div></section>
+<section class="band qa"><div class="w"><h2>Car financing questions</h2><div><details open><summary>Will this hurt my credit?</summary><p>No. Answering these questions doesn't touch your credit. A lender may check it later, only if you choose to move forward.</p></details><details><summary>Can I get options with bad credit?</summary><p>You can ask with any credit history, including rebuilding or first time buyers. Approval is up to the lender.</p></details><details><summary>Do you sell cars?</summary><p>No. We help you look at financing before you shop, so you know what you're working with when you get there.</p></details><details><summary>Where are the used cars?</summary><p>At Earnhardt Auto Centers, an Arizona dealer group. You can look through them on our <a href="/used.html">used cars page</a>. They set the prices and sell the cars. CarFiMax isn't part of Earnhardt.</p></details></div></div></section>
 <footer><div class="w">
 <p>CarFiMax is not a lender and does not make credit decisions. We may be paid when we connect you with a lender or finance partner. All financing is subject to credit approval and lender terms. Payments and rates vary by credit profile, term, down payment, and vehicle.</p>
 <p><a href="/used.html">Used cars</a><a href="/privacy.html">Privacy policy</a></p>
@@ -159,16 +174,35 @@ if(raw.i)$("i").value=Number(raw.i).toLocaleString("en-US");
 document.querySelectorAll("[data-pick]").forEach(g=>{const v=raw[g.dataset.pick];if(v)g.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x.dataset.v===v))});
 // Each question is a history entry, so the phone's own back button goes back one question.
 function go(n){history.pushState({n},"");show(n)}
-history.replaceState({n:0},"");
+const over=history.state?.n===DONE;if(!over)history.replaceState({n:0},"");
+// The last screen shows cars like the one they picked, from the same fresh list used.html uses. No list? Earnhardt's links stay.
+const NAMES={SUV:"SUVs",Truck:"trucks",Sedan:"sedans",Sports:"sports cars",Van:"vans"};
+function cars(v){fetch("/inventory.json").then(r=>r.json()).then(d=>{if(!(Date.now()-Date.parse(d.updated)<48*36e5))return;
+const own=d.cars.find(c=>v===(c.name+(c.stock?" Stock "+c.stock:"")).slice(0,60)),t=own?own.type:v,k=NAMES[t]&&d.cars.some(c=>c.type===t&&c!==own)?t:"";
+const l=d.cars.filter(c=>c!==own&&(!k||c.type===k)).sort((a,b)=>own?Math.abs(a.price-own.price)-Math.abs(b.price-own.price):b.year-a.year||a.price-b.price).slice(0,3);if(!l.length)return;
+$("minehead").textContent="Used "+(k?NAMES[k]:"cars")+" to look at while you wait";$("all").textContent="See all used "+(k?NAMES[k]:"cars");$("all").href="/used.html"+(k?"?type="+k:"");
+$("picks").replaceChildren(...l.map(c=>{const a=document.createElement("a"),x=document.createElement("span"),b=document.createElement("b");a.href="/car.html?id="+c.id;if(c.img){const im=document.createElement("img");im.src=c.img;im.alt="";im.onerror=()=>{im.style.visibility="hidden"};a.append(im)}else a.append(document.createElement("i"));b.textContent=c.name;x.append(b,usd(c.price)+(c.miles?", "+c.miles.toLocaleString("en-US")+" miles":""));a.append(x);return a}));
+$("mine").hidden=false;$("theirs").hidden=true}).catch(()=>{})}
 addEventListener("popstate",e=>{const n=e.state?.n??0;if(done){if(n!==DONE)location.replace("/");return}show(n)});
 $("back").addEventListener("click",()=>history.back());
-async function send(){const r=await fetch("https://pipe.carfimax.com/api/public/lead",{method:"POST",signal:AbortSignal.timeout?.(20000),headers:{"content-type":"application/json"},body:JSON.stringify({name:raw.n,phone:raw.p,email:raw.e,website:raw.hp,vehicle:raw.v,price:raw.price,budget:raw.b,credit:raw.c,income:raw.i,consent:"2026-12-25"})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.")}
+async function post(data){const r=await fetch("https://pipe.carfimax.com/api/public/lead",{method:"POST",signal:AbortSignal.timeout?.(20000),headers:{"content-type":"application/json"},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.")}
+const send=()=>post({name:raw.n,phone:raw.p,email:raw.e,website:raw.hp,vehicle:raw.v,price:raw.price,budget:raw.b,credit:raw.c,income:raw.i,consent:"2026-12-25"});
+const PHONE=/^1?[2-9]\d{2}[2-9]\d{6}$/,oops=x=>x instanceof TypeError||x.name==="TimeoutError"?"That didn't go through. Check your connection and try again.":x.message;
+// Stop in request: the next 7 days, Arizona time. The tracker matches it to their lead by phone and adds a note.
+// It rides in the vehicle field, the only free text the tracker takes. No consent version goes with it, because they didn't agree to anything new here.
+for(let i=1;i<8;i++){const t=new Intl.DateTimeFormat("en-US",{timeZone:"America/Phoenix",weekday:"short",month:"short",day:"numeric"}).format(new Date(Date.now()+i*864e5));$("day").append(new Option(t,t.replace(",","")))}
+function booked(w){$("stop").hidden=true;$("booked").hidden=false;$("booked").textContent="Got it. You asked for "+w+". We'll reach out to confirm the time and where to go."}
+$("book").addEventListener("click",async()=>{const b=$("book"),er=$("stoperr"),w=$("day").value+" at "+$("time").value,ph=raw.p||$("again").value.trim();er.textContent="";
+if(!PHONE.test(ph.replace(/\D/g,""))){er.textContent="Check the phone number. It needs 10 digits.";$("again").focus();return}
+b.disabled=true;b.textContent="Sending...";try{await post({name:raw.n||"",phone:ph,vehicle:"STOP IN REQUEST "+w,consent:""});try{sessionStorage.setItem(KEY+"_stop",w)}catch{}booked(w);$("booked").focus()}catch(x){er.textContent=oops(x)}b.disabled=false;b.textContent="Request this time"});
 $("f").addEventListener("submit",async e=>{e.preventDefault();if(st===1){income();return}if(st!==CONTACT)return;const bad=[...steps[CONTACT].querySelectorAll("[required]")].find(x=>!x.checkValidity());if(bad){bad.reportValidity();return}
-if(!/^1?[2-9]\d{2}[2-9]\d{6}$/.test($("p").value.replace(/\D/g,""))){$("err").textContent="Check the phone number. It needs 10 digits.";$("p").focus();return}
+if(!PHONE.test($("p").value.replace(/\D/g,""))){$("err").textContent="Check the phone number. It needs 10 digits.";$("p").focus();return}
 const em=$("e").value.trim();if(em.length>120||em.includes("..")||!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(em)){$("err").textContent="Check the email. It should look like name@example.com.";$("e").focus();return}
 ["p","e","hp"].forEach(k=>raw[k]=$(k).value.trim());raw.n=($("n").value.trim()+" "+$("l").value.trim()).trim();const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.textContent="";
-try{await send();document.querySelectorAll("#shop [data-for]").forEach(a=>a.hidden=!!raw.v&&!raw.price&&a.dataset.for!==raw.v);done=true;try{sessionStorage.removeItem(KEY)}catch{}go(DONE)}catch(x){er.textContent=x instanceof TypeError||x.name==="TimeoutError"?"That didn't go through. Check your connection and try again.":x.message}b.disabled=false;b.textContent="See my options"});
+try{await send();document.querySelectorAll("#shop [data-for]").forEach(a=>a.hidden=!!raw.v&&!raw.price&&a.dataset.for!==raw.v);done=true;$("in").textContent="You're in, "+$("n").value.trim().slice(0,30)+".";cars(raw.v);try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(KEY+"_stop");sessionStorage.setItem(KEY+"_sent",raw.v)}catch{}go(DONE)}catch(x){er.textContent=oops(x)}b.disabled=false;b.textContent="See my options"});
+// Back from looking at a car: show the finished screen, not a blank form.
+if(over){done=true;let v="",w="";try{v=sessionStorage.getItem(KEY+"_sent")||"";w=sessionStorage.getItem(KEY+"_stop")||""}catch{}if(w)booked(w);else $("againbox").hidden=false;cars(v);show(DONE)}
 // Came from a car on used.html: skip the first question and carry that car into the lead.
 const vin=new URLSearchParams(location.search).get("car");
-if(vin)fetch("/inventory.json").then(r=>r.json()).then(d=>{const c=Date.now()-Date.parse(d.updated)<48*36e5&&d.cars.find(c=>c.id===vin);if(!c||st)return;raw.v=(c.name+(c.stock?" Stock "+c.stock:"")).slice(0,60);raw.price=c.price;$("for").textContent="For the "+c.name+". Before taxes, and a ballpark is fine.";keep();go(1)}).catch(()=>{});
+if(vin&&!over)fetch("/inventory.json").then(r=>r.json()).then(d=>{const c=Date.now()-Date.parse(d.updated)<48*36e5&&d.cars.find(c=>c.id===vin);if(!c||st)return;raw.v=(c.name+(c.stock?" Stock "+c.stock:"")).slice(0,60);raw.price=c.price;$("for").textContent="For the "+c.name+". Before taxes, and a ballpark is fine.";keep();go(1)}).catch(()=>{});
 }</script></body></html>

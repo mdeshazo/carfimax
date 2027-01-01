@@ -6,7 +6,7 @@ The real address is `https://www.carfimax.com`. The address without www redirect
 
 Leads post to `https://pipe.carfimax.com/api/public/lead`. The consent wording is stored there by version, so change both together.
 
-The last screen and one FAQ answer link to Earnhardt's live used lists on nobull.com. Links only: don't copy their listings, photos, or prices here without their written OK.
+The last screen shows three cars like the one they picked from `inventory.json`. With no fresh list it links to Earnhardt's used lists on nobull.com instead. It also takes a stop in request, sent as a second post with the same phone. The tracker adds it to that lead as a note reading `STOP IN REQUEST` with the day and time. For those links: don't copy their listings, photos, or prices here without their written OK.
 
 ## Used inventory
 

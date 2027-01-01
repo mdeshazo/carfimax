@@ -12,6 +12,8 @@ The last screen and one FAQ answer link to Earnhardt's live used lists on nobull
 
 `used.html` links to Earnhardt's live used lists. The moment `inventory.json` holds a fresh list of cars, the page shows those cars instead, with filters, the store's address and hours, and a button that carries the car and price into the lead.
 
+Each car opens `car.html?id=VIN` with its photos, price, and store. The big photo is `cars/VIN.jpg`. The extras are `cars/VIN-1.jpg` and up, and the car's `more` number in `inventory.json` says how many. Don't post photos of car keys: a clear one can be used to copy the key.
+
 To turn the cars on:
 
 1. Get Earnhardt's written OK to publish their listings, photos, and prices.

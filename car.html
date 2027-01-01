@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Used Car | CarFiMax</title>
+<meta name="description" content="See photos, price, miles, and store for this used car at Earnhardt Auto Centers in Arizona.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="Used Car | CarFiMax">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.carfimax.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2E2E2E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<style>
+main{padding-bottom:76px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--strong);font-weight:700}
+#car{display:grid;gap:28px;align-items:start}
+#pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pics img{display:block;width:100%;aspect-ratio:196/146;object-fit:cover;background:var(--line);border-radius:12px}
+#pics .main{grid-column:1/-1;aspect-ratio:394/241;border-radius:16px}
+.info{padding:24px;background:var(--band);border:1.5px solid var(--line);border-radius:22px}
+.info h1{margin-bottom:8px;font-size:clamp(28px,3vw,36px);line-height:1.12}
+.info p{margin:0}.info .price{margin:4px 0;color:var(--ink);font-weight:800;font-size:36px;line-height:1.15;letter-spacing:-.03em}
+.info .go{margin-top:20px}.info .fine{margin-top:10px}
+dl{margin:22px 0 0}dl div{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}dt{color:var(--mid)}dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+@media(min-width:620px){#pics{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){#car{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.info{position:sticky;top:20px}}
+</style></head><body>
+<header class="w top"><a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3v-4l2-5h11l4 5h1v4h-2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M6 12h14"/></svg><span>CarFi<b>Max</b></span></a><a class="nav" href="/used.html">Used cars</a></header>
+<main class="w">
+<a class="back" id="back" href="/used.html">Back to all cars</a>
+<div id="gone" hidden><h1>This car isn't listed right now.</h1><p>It may have sold, or the list may be getting an update.</p><p><a href="/used.html">See used cars</a></p></div>
+<div id="car" hidden><div id="pics"></div>
+<div class="info"><h1 id="name"></h1><p id="miles"></p><p class="price" id="price"></p><p class="fees fine">Price includes Earnhardt's $699 doc fee. Tax, title, and license are extra.</p>
+<a class="go" id="go">Ask about financing</a><p class="fine">This form doesn't check your credit.</p>
+<dl id="facts"></dl></div></div>
+<noscript><p>Turn on JavaScript to see this car, or <a href="/used.html">go back to used cars</a>.</p></noscript>
+</main>
+<footer><div class="w">
+<p>Earnhardt Auto Centers, an Arizona dealer group, sells these cars. CarFiMax is a separate company and isn't part of Earnhardt. Prices and availability come from Earnhardt and can change, so call before you drive over. Ask the store about tax, title, registration, and fees.</p>
+<p>CarFiMax is not a lender and does not make credit decisions. We may be paid when we connect you with a lender or finance partner. All financing is subject to credit approval and lender terms.</p>
+<p><a href="/">Get financing options</a><a href="/privacy.html">Privacy policy</a></p>
+</div></footer>
+<script>{
+// Same 48 hour limit as used.html: old prices never stay up.
+const $=id=>document.getElementById(id),STALE=48*36e5,id=new URLSearchParams(location.search).get("id");
+const gone=()=>{$("gone").hidden=false};
+// Came from the list? Go back to the same spot and filters.
+$("back").addEventListener("click",e=>{if(document.referrer.startsWith(location.origin+"/used.html")&&history.length>1){e.preventDefault();history.back()}});
+fetch("/inventory.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+const c=Date.now()-Date.parse(d.updated)<STALE&&d.cars.find(x=>x.id===id);if(!c)return gone();const s=d.stores[c.store];
+document.title=c.name+" | CarFiMax";$("name").textContent=c.name;$("miles").textContent=c.miles?c.miles.toLocaleString("en-US")+" miles":"Ask for miles";$("price").textContent="$"+c.price.toLocaleString("en-US");$("go").href="/?car="+c.id;
+const n=c.more||0,srcs=[...(c.img?[c.img]:[]),...Array.from({length:n},(_,i)=>"/cars/"+c.id+"-"+(i+1)+".jpg")];
+$("pics").append(...srcs.map((u,i)=>{const im=document.createElement("img");im.src=u;im.alt=c.name+", photo "+(i+1)+" of "+srcs.length;if(!i)im.className="main";else im.loading="lazy";im.onerror=()=>im.remove();return im}));
+[["Store",c.store],["Address",s.address],["Hours",s.hours],["Stock",c.stock],["VIN",c.id]].forEach(([t,v])=>{if(!v)return;const x=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t;b.textContent=v;x.append(a,b);$("facts").append(x)});
+$("car").hidden=false}).catch(gone);
+}</script></body></html>

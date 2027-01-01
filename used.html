@@ -33,7 +33,7 @@ select{display:block;width:100%;height:52px;margin-top:4px;padding:0 12px;border
 .noimg{display:grid;place-items:center;color:var(--text);font-size:15px}
 .b{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
 .b h2{margin:0 0 4px;font-size:21px;line-height:1.25;letter-spacing:-.02em}
-.b p{margin:0}.b .price{margin:8px 0 12px;font-weight:700;font-size:28px;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.b h2 a{color:inherit;text-decoration:none}.b h2 a:hover{text-decoration:underline}.pic{display:block}.b p{margin:0}.b .price{margin:8px 0 12px;font-weight:700;font-size:28px;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
 .b .at{font-size:15px;margin-bottom:18px}.b .at b{color:var(--ink)}
 .b .acts{margin-top:auto;display:grid;gap:4px}
 .see{display:grid;place-items:center;min-height:44px;color:var(--strong);font-weight:700;font-size:16px}
@@ -78,8 +78,9 @@ function card(c){const s=D.stores[c.store],li=el("li"),b=el("div","b"),at=el("p"
 const noimg=()=>el("div","noimg","Photo coming soon");let im;if(c.img){im=el("img");im.src=c.img;im.alt=c.name;im.loading="lazy";im.referrerPolicy="no-referrer";im.onerror=()=>im.replaceWith(noimg())}else im=noimg();
 at.append(el("b","",c.store),el("br"),s.address,el("br"),s.hours);
 const go=el("a","go","Ask about financing");go.href="/?car="+c.id;go.setAttribute("aria-label","Ask about financing for the "+c.name);acts.append(go);
-if(c.url){const a=el("a","see","See it at Earnhardt");a.href=c.url;a.target="_blank";a.rel="noopener";acts.append(a)}
-b.append(el("h2","",c.name),el("p","",c.miles?c.miles.toLocaleString("en-US")+" miles":"Ask for miles"),el("p","price",usd(c.price)),at,acts);li.append(im,b);return li}
+const page="/car.html?id="+c.id,see=el("a","see",c.more?"See "+(c.more+(c.img?1:0))+" photos":"See details");see.href=page;see.setAttribute("aria-label",see.textContent+" of the "+c.name);acts.append(see);
+const pic=el("a","pic"),h=el("h2"),t=el("a","",c.name);pic.href=t.href=page;pic.tabIndex=-1;pic.setAttribute("aria-hidden","true");pic.append(im);h.append(t);
+b.append(h,el("p","",c.miles?c.miles.toLocaleString("en-US")+" miles":"Ask for miles"),el("p","price",usd(c.price)),at,acts);li.append(pic,b);return li}
 function draw(){const mk=$("make").value,mx=+$("max").value,st=$("store").value,k=$("sort").value;
 const r=D.cars.filter(c=>(!type||c.type===type)&&(!mk||c.make===mk)&&(!mx||c.price<mx)&&(!st||c.store===st)).sort((a,b)=>k==="year"?b.year-a.year||a.price-b.price:(a[k]||1e9)-(b[k]||1e9));
 document.querySelectorAll("#types button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===type));
@@ -91,5 +92,8 @@ const count=t=>d.cars.filter(c=>c.type===t).length;if(type&&!count(type))type=""
 [["","All"],["SUV","SUVs"],["Truck","Trucks"],["Sedan","Sedans"],["Sports","Sports"],["Van","Vans"]].forEach(([t,l])=>{if(t&&!count(t))return;const b=el("button","",l);b.type="button";b.dataset.t=t;b.onclick=()=>{type=t;show=STEP;draw()};$("types").append(b)});
 [...new Set(d.cars.map(c=>c.make))].sort().forEach(m=>$("make").append(new Option(m,m)));Object.keys(d.stores).sort().forEach(s=>$("store").append(new Option(s,s)));
 ["make","max","store","sort"].forEach(i=>$(i).onchange=()=>{show=STEP;draw()});$("more").onclick=()=>{const n=show;show+=STEP;draw();$("cars").children[n]?.querySelector("a")?.focus({preventScroll:true})};
-$("links").hidden=true;$("list").hidden=false;draw()}).catch(()=>{});
+// Coming back from a car page: same filters, same spot.
+const was=history.state?.used;if(was){type=was.type;show=was.show;["make","max","store","sort"].forEach(i=>{$(i).value=was[i];if($(i).selectedIndex<0)$(i).selectedIndex=0})}
+$("links").hidden=true;$("list").hidden=false;draw();if(was)scrollTo(0,was.y);
+addEventListener("pagehide",()=>history.replaceState({used:{type,show,y:scrollY,make:$("make").value,max:$("max").value,store:$("store").value,sort:$("sort").value}},""))}).catch(()=>{});
 }</script></body></html>

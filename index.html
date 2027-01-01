@@ -18,15 +18,19 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 <style>
-.hero{position:relative;isolation:isolate;background:linear-gradient(#232323,#5b5b5b 46%,#a9a9a9 74%);overflow:hidden}
+.hero{position:relative;isolation:isolate;background:#111;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#111d,#1116 34%,#1110 60%,#111c)}
 .hero .logo,.hero .nav,.hero h1{color:#fff}.hero .logo b{color:#c9c9c9}.hero .logo svg{background:#ffffff26}
 .hero :is(.logo,.nav):focus-visible{outline-color:#fff}
-.land{position:absolute;inset:auto 0 0;width:100%;height:430px;z-index:-1}
+.photo{position:absolute;inset:0;width:100%;height:123%;object-fit:cover;object-position:40% 28%;z-index:-2;filter:grayscale(1) brightness(1.25)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;min-height:690px;padding-top:28px;padding-bottom:56px;align-items:start}
 .say{align-self:stretch;display:flex;flex-direction:column}
 .say p{margin:6px 0 0;max-width:30ch;color:#f0f0f0;font-size:20px}
-.ride{--body:#dedede;--glass:#1f1f1f;width:112%;margin:auto 0 -22px -7%;aspect-ratio:8/3;filter:none}
-#f{background:var(--band);border-radius:26px;padding:22px 28px 28px;box-shadow:0 24px 60px #0006;scroll-margin-top:12px}
+#f{background:#262626f2;color:#dedede;border:1px solid #ffffff1f;border-radius:24px;padding:22px 28px 28px;box-shadow:0 24px 60px #0009}
+#f :is(h2,h3,label,#back,.skip,#err){color:#fff}#f #err{border-color:#fff}#f .prog div{background:#ffffff2e}#f .prog i{background:#fff}
+#f .go{background:#fff;color:var(--ink)}#f .go:hover{background:var(--line)}#f .list a{border-radius:999px;padding-inline:26px}
+#f :is(#back,.skip,.go,input,.tiles button,.list button,.list a,h2):focus-visible{outline-color:#fff}
+.tick{display:grid;place-items:center;width:60px;height:60px;margin:6px 0 20px;border-radius:50%;background:#fff}.tick svg{width:28px}
 .prog{display:flex;align-items:center;gap:14px;min-height:44px;margin-bottom:10px;font-size:15px}
 .prog div{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i{display:block;height:6px;border-radius:3px;background:var(--strong);width:25%}
 #back{border:0;background:none;font-weight:700;font-size:15px;color:var(--strong);min-height:44px;padding:0 8px 0 0;cursor:pointer}
@@ -39,7 +43,7 @@
 .skip{margin-top:8px;border:0;background:none;padding:0;min-height:44px;font-weight:700;font-size:17px;color:var(--strong);text-decoration:underline;cursor:pointer}
 label{display:block;margin-bottom:14px;font-weight:700;color:var(--ink)}
 input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:1.5px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);font-size:17px}
-.step>.sum{padding:12px 16px;border-radius:12px;background:var(--page);color:var(--ink);font-weight:700;font-size:15.5px}
+.step>.sum{padding:12px 16px;border-radius:12px;background:#111;color:#fff;font-weight:700;font-size:15.5px}
 .step>p.fine{margin:14px 0 0}.step h3{margin:26px 0 12px}
 #err{margin:0 0 14px;padding-left:12px;border-left:4px solid var(--ink);color:var(--ink);font-weight:700}#err:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -56,18 +60,19 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 .qa summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:66px;padding:12px 0;color:var(--ink);font-weight:700;font-size:19px;cursor:pointer;list-style:none}
 .qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";font-size:28px;font-weight:400;line-height:1}.qa [open] summary::after{content:"\2212"}
 .qa details p{padding:0 40px 22px 0}.qa a{color:var(--strong)}
+@media(min-width:2000px){.grid{min-height:860px}}
 @media(max-width:900px){
 .grid{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding-top:4px;padding-bottom:40px}
-.say p{font-size:18px;max-width:40ch}.ride{width:min(74%,380px);margin:10px auto -12px;position:relative}
-.going .say{display:none}.land{height:78%}
+.say p{font-size:18px;max-width:40ch}
+.say{min-height:312px}.say h1{font-size:clamp(30px,8.6vw,44px)}.going .say{display:none}.photo{top:64px;height:430px;object-position:20% 50%;-webkit-mask-image:linear-gradient(#0000,#000 110px);mask-image:linear-gradient(#0000,#000 110px)}.hero::before{height:494px;background:linear-gradient(#111a,#1114 45%,#1110 66%,#111)}
 #f{padding:14px 18px 22px;border-radius:22px}
 .band{padding:54px 0}.how ol,.lot .w,.qa .w{grid-template-columns:minmax(0,1fr);gap:28px}.how ol{margin-top:26px}
 .how li{display:grid;grid-template-columns:52px 1fr;column-gap:8px}.how li::before{grid-row:1/3;font-size:44px}.how h3{margin-bottom:4px}}
 </style></head><body>
-<div class="hero"><svg class="land" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="420" cy="150" r="74" fill="#d8d8d8"/><path d="M0 210 110 150 190 176 300 96 380 138 470 84 610 172 740 120 860 168 1010 92 1130 150 1260 104 1440 180V430H0Z" fill="#8d8d8d"/><path d="M0 262 150 214 260 236 420 176 560 236 720 200 900 244 1080 186 1230 232 1440 204V430H0Z" fill="#6d6d6d"/><path d="M0 306Q300 268 640 300T1440 284V430H0Z" fill="#4b4b4b"/><g fill="none" stroke="#363636" stroke-width="15" stroke-linecap="round"><path d="M70 322V212M70 284H42V246M70 268H98V232"/><path d="M742 318V236M742 292H720V264M742 280H763V254" stroke-width="11"/><path d="M1350 318V200M1350 276H1320V238M1350 258H1380V220"/></g><path d="M0 330H1440V430H0Z" fill="#262626"/><path d="M0 330H1440" stroke="#8a8a8a" stroke-width="3"/><path d="M0 398H1440" stroke="#d0d0d0" stroke-width="6" stroke-dasharray="70 54"/></svg>
+<div class="hero"><img class="photo" src="/hero.jpg" width="1376" height="768" alt="" fetchpriority="high">
 <header class="w top"><a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3v-4l2-5h11l4 5h1v4h-2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M6 12h14"/></svg><span>CarFi<b>Max</b></span></a><a class="nav" href="/used.html">Used cars</a></header>
 <main class="w grid">
-<div class="say"><h1>Sort out the financing before you shop.</h1><p>Answer a few quick questions. We'll look for options that fit your budget.</p><svg class="ride" aria-hidden="true"><use href="/cars.svg#suv"/></svg></div>
+<div class="say"><h1>Sort out the financing before you shop.</h1><p>Answer a few quick questions. We'll look for options that fit your budget.</p></div>
 <form id="f" novalidate>
 <div class="prog"><button type="button" id="back" hidden>Back</button><div aria-hidden="true"><i id="bar"></i></div><span id="count">1 of 4</span></div>
 <div class="step"><h2 tabindex="-1">What are you driving next?</h2><p>Tap one to start. This form doesn't check your credit.</p>
@@ -87,6 +92,7 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 <button class="go" id="next">See my options</button>
 <p class="fine">By tapping See my options, you agree that CarFiMax and its finance partners may call and text you at the number above about your request, including with automated technology and prerecorded messages. Consent is not a condition of purchase. Message and data rates may apply, and message frequency varies. Reply STOP to opt out or HELP for help.</p></div>
 <div class="step" hidden>
+<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19.5 7"/></svg></span>
 <h2 tabindex="-1">You're in.</h2>
 <p>We'll reach out with options that fit what you told us. Don't sign anything at a dealership until you've seen them.</p>
 <h3>Shop used cars while you wait</h3>

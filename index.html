@@ -27,19 +27,32 @@
 .say{align-self:stretch;display:flex;flex-direction:column}
 .say p{margin:6px 0 0;max-width:30ch;color:#f0f0f0;font-size:20px}
 #f{background:#262626f2;color:#dedede;border:1px solid #ffffff1f;border-radius:24px;padding:22px 28px 28px;box-shadow:0 24px 60px #0009}
-#f :is(h2,h3,label,#back,.skip,#err){color:#fff}#f #err{border-color:#fff}#f .prog div{background:#ffffff2e}#f .prog i{background:#fff}
+#f :is(h2,h3,label,#back,.skip,#err){color:#fff}#f #err{border-color:#fff}
 #f .go{background:#fff;color:var(--ink)}#f .go:hover{background:var(--line)}#f .list a{border-radius:999px;padding-inline:26px}
-#f :is(#back,.skip,.go,input,.tiles button,.list button,.list a,h2):focus-visible{outline-color:#fff}
+#f :is(#back,.skip,.go,input,.opts button,.list a,h2):focus-visible{outline-color:#fff}
 .tick{display:grid;place-items:center;width:60px;height:60px;margin:6px 0 20px;border-radius:50%;background:#fff}.tick svg{width:28px}
-.prog{display:flex;align-items:center;gap:14px;min-height:44px;margin-bottom:10px;font-size:15px}
-.prog div{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i{display:block;height:6px;border-radius:3px;background:var(--strong);width:25%}
+.prog{margin-bottom:18px;font-size:15px}.ph{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;color:#fff}
+.seg{display:flex;gap:7px;margin:0;padding:0;list-style:none}.seg li{flex:1;display:grid;gap:7px;justify-items:center;font-size:13px;font-weight:700;color:#b5b5b5}
+.seg li::before{content:"";width:100%;height:5px;border-radius:3px;background:#ffffff2e}.seg .hit::before{background:#fff}.seg [aria-current]{color:#fff}
 #back{border:0;background:none;font-weight:700;font-size:15px;color:var(--strong);min-height:44px;padding:0 8px 0 0;cursor:pointer}
 .step h2{font-size:clamp(27px,3vw,36px)}.step>p{margin:0 0 20px}
 .list{display:grid;gap:10px}
-.list :is(button,a){display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:14px 20px;background:#fff;border:1.5px solid var(--line);border-radius:16px;font-weight:700;font-size:18px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
-.list :is(button,a)::after{content:"";flex:none;width:9px;height:9px;border:solid var(--mid);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
-.list :is(button,a):hover{border-color:var(--strong);background:var(--page)}
-.step .on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:14px 20px;background:#fff;border:1.5px solid var(--line);border-radius:16px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.list a::after{content:"";flex:none;width:9px;height:9px;border:solid var(--mid);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.list a:hover{border-color:var(--strong);background:var(--page)}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:11px 18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;color:var(--text);font-size:15px;line-height:1.35;text-align:left;cursor:pointer}
+.opts button>svg{flex:none;width:72px;height:27px}.opts span{flex:1}.opts b{display:block;font-size:18px;color:var(--ink)}
+.opts button::after{content:"";flex:none;width:24px;height:24px;border:2px solid var(--mid);border-radius:50%}
+.opts button:hover{background:var(--page);border-color:var(--strong)}
+.opts .on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.opts .on::after{border:7px solid var(--ink)}
+.eye{margin:0 0 6px!important;font-weight:700;font-size:15px;color:#c9c9c9}
+.calm{margin-top:16px;padding:13px 16px;border-radius:12px;background:#111;font-size:15px}.calm b{display:block;color:#fff}
+.money{position:relative}.money::before{content:"$";position:absolute;left:16px;bottom:0;line-height:54px;color:var(--mid);font-weight:700}.money input{padding-left:32px}
+.row{display:flex;align-items:center;gap:18px;margin-top:16px}.row .go{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fit{margin:0 0 4px;padding:4px 20px;border-radius:16px;background:#111}.fit div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #ffffff24}.fit div:first-child{border:0}.fit dt{color:#c9c9c9}.fit dd{margin:0;color:#fff;font-weight:700;text-align:right}
 .skip{margin-top:8px;border:0;background:none;padding:0;min-height:44px;font-weight:700;font-size:17px;color:var(--strong);text-decoration:underline;cursor:pointer}
 label{display:block;margin-bottom:14px;font-weight:700;color:var(--ink)}
 input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:1.5px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);font-size:17px}
@@ -74,18 +87,25 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 <main class="w grid">
 <div class="say"><h1>Sort out the financing before you shop.</h1><p>Answer a few quick questions. We'll look for options that fit your budget.</p></div>
 <form id="f" novalidate>
-<div class="prog"><button type="button" id="back" hidden>Back</button><div aria-hidden="true"><i id="bar"></i></div><span id="count">1 of 4</span></div>
-<div class="step"><h2 tabindex="-1">What are you driving next?</h2><p>Tap one to start. This form doesn't check your credit.</p>
-<div class="tiles" data-pick="v"><button type="button" data-v="SUV"><svg aria-hidden="true"><use href="/cars.svg#suv"/></svg>SUV</button><button type="button" data-v="Sedan"><svg aria-hidden="true"><use href="/cars.svg#sedan"/></svg>Sedan</button><button type="button" data-v="Truck"><svg aria-hidden="true"><use href="/cars.svg#truck"/></svg>Truck</button><button type="button" data-v="Sports"><svg aria-hidden="true"><use href="/cars.svg#sports"/></svg>Sports</button></div>
-<button type="button" class="skip" data-pick="v" data-v="">I don't know yet</button></div>
-<div class="step" hidden><h2 tabindex="-1">What can you spend a month?</h2><p id="for">A ballpark is fine.</p>
-<div class="list" data-pick="b"><button type="button" data-v="Under $400">Under $400</button><button type="button" data-v="$400 to $600">$400 to $600</button><button type="button" data-v="$600 to $800">$600 to $800</button><button type="button" data-v="$800+">More than $800</button></div></div>
-<div class="step" hidden><h2 tabindex="-1">How's your credit?</h2><p>A guess is fine. This form doesn't check it.</p>
-<div class="list" data-pick="c"><button type="button" data-v="Excellent (720+)">Excellent, 720 or higher</button><button type="button" data-v="Good (660 to 719)">Good, 660 to 719</button><button type="button" data-v="Fair (600 to 659)">Fair, 600 to 659</button><button type="button" data-v="Rebuilding">Rebuilding</button></div></div>
-<div class="step" hidden><h2 tabindex="-1">Where should we send your options?</h2><p>Sending this doesn't check your credit. A lender may check it later, only if you choose to move forward.</p>
-<p class="sum" id="sum"></p>
-<label>Name<input id="n" required autocomplete="name"></label>
-<label>Phone<input id="p" type="tel" required autocomplete="tel"></label>
+<div class="prog"><div class="ph"><button type="button" id="back" hidden>Back</button><span id="count">Step 1 of 5</span></div><ol class="seg" id="seg" aria-hidden="true"><li>Car</li><li>Income</li><li>Credit</li><li>Budget</li><li>Fit</li></ol></div>
+<div class="step"><p class="eye">Your next car</p><h2 tabindex="-1">What are you driving next?</h2><p>Tap one to start. This form doesn't check your credit.</p>
+<div class="opts" data-pick="v"><button type="button" data-v="SUV"><svg aria-hidden="true"><use href="/cars.svg#suv"/></svg><span><b>SUV</b>Room for people and gear</span></button><button type="button" data-v="Sedan"><svg aria-hidden="true"><use href="/cars.svg#sedan"/></svg><span><b>Sedan</b>Easy to drive, easy on gas</span></button><button type="button" data-v="Truck"><svg aria-hidden="true"><use href="/cars.svg#truck"/></svg><span><b>Truck</b>For hauling, towing, or work</span></button><button type="button" data-v="Sports"><svg aria-hidden="true"><use href="/cars.svg#sports"/></svg><span><b>Sports car</b>Coupes and convertibles</span></button><button type="button" data-v=""><span><b>Not sure yet</b>That's okay. We can work with that.</span></button></div></div>
+<div class="step" hidden><p class="eye">Your income</p><h2 tabindex="-1">About what do you make a month?</h2><p id="for">Before taxes. A ballpark is fine.</p>
+<label class="money">Monthly income<input id="i" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="5,000"></label>
+<div class="calm"><b>Why we ask</b>Lenders compare your payment to your income. This helps us look in the right place.</div>
+<div class="row"><button type="button" class="skip" id="noinc">Skip this</button><button type="button" class="go" id="inc">Continue</button></div></div>
+<div class="step" hidden><p class="eye">Your credit</p><h2 tabindex="-1">Roughly where's your credit?</h2><p>A ballpark is all we need right now.</p>
+<div class="opts" data-pick="c"><button type="button" data-v="Excellent (720+)"><span><b>Excellent</b>720 or higher</span></button><button type="button" data-v="Good (660 to 719)"><span><b>Good</b>660 to 719</span></button><button type="button" data-v="Fair (600 to 659)"><span><b>Fair</b>600 to 659</span></button><button type="button" data-v="Rebuilding"><span><b>Rebuilding</b>Below 600</span></button><button type="button" data-v=""><span><b>Not sure</b>That's okay</span></button></div>
+<div class="calm"><b>This form doesn't check your credit</b>A lender may check it later, only if you choose to move forward.</div></div>
+<div class="step" hidden><p class="eye">Your budget</p><h2 tabindex="-1">What can you spend a month?</h2><p>A ballpark is fine.</p>
+<div class="opts" data-pick="b"><button type="button" data-v="Under $400"><span><b>Under $400</b>Keep it low</span></button><button type="button" data-v="$400 to $600"><span><b>$400 to $600</b>Somewhere in the middle</span></button><button type="button" data-v="$600 to $800"><span><b>$600 to $800</b>Room for a bit more car</span></button><button type="button" data-v="$800+"><span><b>More than $800</b>Newer, bigger, or both</span></button></div></div>
+<div class="step" hidden><p class="eye">Your fit</p><h2 tabindex="-1">Here's what we'll work with.</h2><p>Look right? Go back to change anything.</p>
+<dl class="fit" id="fit"></dl>
+<div class="calm"><b>Good to know</b>Money down can lower your payment. Approval, rate, and terms are up to the lender.</div>
+<div class="row"><button type="button" class="go" id="fitgo">Get my options</button></div></div>
+<div class="step" hidden><p class="eye">Last step</p><h2 tabindex="-1">Where should we send your options?</h2><p>Sending this doesn't check your credit. A lender may check it later, only if you choose to move forward.</p>
+<div class="two"><label>First name<input id="n" required autocomplete="given-name"></label><label>Last name<input id="l" required autocomplete="family-name"></label></div>
+<label>Mobile phone<input id="p" type="tel" required autocomplete="tel"></label>
 <label>Email<input id="e" type="email" required autocomplete="email"></label>
 <input class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p id="err" role="alert"></p>
@@ -117,21 +137,36 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 <p><a href="/used.html">Used cars</a><a href="/privacy.html">Privacy policy</a></p>
 </div></footer>
 <script>{
-const $=id=>document.getElementById(id),raw={v:"",b:"",c:"",i:"",price:0};
-const steps=[...document.querySelectorAll(".step")];let st=0,done=false;
-function show(n){st=n;steps.forEach((s,i)=>s.hidden=i!==n);document.querySelector(".prog").hidden=n>3;$("back").hidden=!n;$("bar").style.width=(n+1)*25+"%";$("count").textContent=(n+1)+" of 4";document.body.classList.toggle("going",n>0);$("sum").textContent=[raw.v||"Any vehicle",raw.b+" a month",raw.c].join(", ");scrollTo(0,0);steps[n].querySelector("h2").focus({preventScroll:true})}
-$("f").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const k=b.closest("[data-pick]").dataset.pick;raw[k]=b.dataset.v;steps[st].querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));if(k==="v"){raw.price=0;$("for").textContent="A ballpark is fine."}go(st+1)});
+const $=id=>document.getElementById(id),raw={v:"",b:"",c:"",i:"",price:0},KEY="carfimax_funnel",CONTACT=5,DONE=6;
+// Answers (never contact info) survive a refresh in this tab.
+try{const o=JSON.parse(sessionStorage.getItem(KEY)||"{}");for(const k in raw)if(typeof o[k]===typeof raw[k])raw[k]=o[k]}catch{}
+const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({v:raw.v,b:raw.b,c:raw.c,i:raw.i,price:raw.price}))}catch{}};
+const steps=[...document.querySelectorAll(".step")],usd=n=>"$"+Number(n).toLocaleString("en-US");let st=0,done=false,moving=false;
+function fit(){const r=[["Car",raw.v||"Open to ideas"],["Monthly income",raw.i?usd(raw.i):"Skipped"],["Credit",raw.c||"Not sure"],["Monthly budget",raw.b==="$800+"?"More than $800":raw.b||"Not set"]];
+$("fit").replaceChildren(...r.map(([t,d])=>{const x=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t;b.textContent=d;x.append(a,b);return x}))}
+function show(n){st=n;steps.forEach((s,i)=>s.hidden=i!==n);const k=Math.min(n,4);document.querySelector(".prog").hidden=n===DONE;$("back").hidden=!n;$("count").textContent="Step "+(k+1)+" of 5";
+[...$("seg").children].forEach((x,i)=>{x.classList.toggle("hit",i<=k);i===k?x.setAttribute("aria-current","step"):x.removeAttribute("aria-current")});
+document.body.classList.toggle("going",n>0);if(n===4)fit();scrollTo(0,0);steps[n].querySelector("h2").focus({preventScroll:true})}
+$("f").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b||moving)return;const k=b.closest("[data-pick]").dataset.pick;raw[k]=b.dataset.v;steps[st].querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));if(k==="v"){raw.price=0;$("for").textContent="Before taxes. A ballpark is fine."}keep();
+// A short pause so the picked card shows before the next question.
+moving=true;setTimeout(()=>{moving=false;go(st+1)},160)});
+const digits=()=>$("i").value.replace(/\D/g,"").slice(0,6);
+$("i").addEventListener("input",()=>{const d=digits();$("i").value=d?Number(d).toLocaleString("en-US"):""});
+const income=()=>{raw.i=digits().replace(/^0+/,"");if(!raw.i){$("i").focus();return}keep();go(2)};
+$("inc").addEventListener("click",income);$("noinc").addEventListener("click",()=>{raw.i="";$("i").value="";keep();go(2)});$("fitgo").addEventListener("click",()=>go(CONTACT));
+if(raw.i)$("i").value=Number(raw.i).toLocaleString("en-US");
+document.querySelectorAll("[data-pick]").forEach(g=>{const v=raw[g.dataset.pick];if(v)g.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x.dataset.v===v))});
 // Each question is a history entry, so the phone's own back button goes back one question.
 function go(n){history.pushState({n},"");show(n)}
 history.replaceState({n:0},"");
-addEventListener("popstate",e=>{const n=e.state?.n??0;if(done){if(n!==4)location.replace("/");return}show(n)});
+addEventListener("popstate",e=>{const n=e.state?.n??0;if(done){if(n!==DONE)location.replace("/");return}show(n)});
 $("back").addEventListener("click",()=>history.back());
 async function send(){const r=await fetch("https://pipe.carfimax.com/api/public/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:raw.n,phone:raw.p,email:raw.e,website:raw.hp,vehicle:raw.v,price:raw.price,budget:raw.b,credit:raw.c,income:raw.i,consent:"2026-12-25"})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.")}
-$("f").addEventListener("submit",async e=>{e.preventDefault();if(st!==3)return;const bad=[...steps[3].querySelectorAll("[required]")].find(x=>!x.checkValidity());if(bad){bad.reportValidity();return}
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(st===1){income();return}if(st!==CONTACT)return;const bad=[...steps[CONTACT].querySelectorAll("[required]")].find(x=>!x.checkValidity());if(bad){bad.reportValidity();return}
 if(!/^1?[2-9]\d{9}$/.test($("p").value.replace(/\D/g,""))){$("err").textContent="Check the phone number. It needs 10 digits.";$("p").focus();return}
-["n","p","e","hp"].forEach(k=>raw[k]=$(k).value.trim());const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.textContent="";
-try{await send();document.querySelectorAll("#shop [data-for]").forEach(a=>a.hidden=!!raw.v&&!raw.price&&a.dataset.for!==raw.v);done=true;go(4)}catch(x){er.textContent=x instanceof TypeError?"That didn't go through. Check your connection and try again.":x.message}b.disabled=false;b.textContent="See my options"});
+["p","e","hp"].forEach(k=>raw[k]=$(k).value.trim());raw.n=($("n").value.trim()+" "+$("l").value.trim()).trim();const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.textContent="";
+try{await send();document.querySelectorAll("#shop [data-for]").forEach(a=>a.hidden=!!raw.v&&!raw.price&&a.dataset.for!==raw.v);done=true;try{sessionStorage.removeItem(KEY)}catch{}go(DONE)}catch(x){er.textContent=x instanceof TypeError?"That didn't go through. Check your connection and try again.":x.message}b.disabled=false;b.textContent="See my options"});
 // Came from a car on used.html: skip the first question and carry that car into the lead.
 const vin=new URLSearchParams(location.search).get("car");
-if(vin)fetch("/inventory.json").then(r=>r.json()).then(d=>{const c=d.cars.find(c=>c.id===vin);if(!c||st)return;raw.v=(c.name+(c.stock?" Stock "+c.stock:"")).slice(0,60);raw.price=c.price;$("for").textContent="For the "+c.name+". A ballpark is fine.";go(1)}).catch(()=>{});
+if(vin)fetch("/inventory.json").then(r=>r.json()).then(d=>{const c=d.cars.find(c=>c.id===vin);if(!c||st)return;raw.v=(c.name+(c.stock?" Stock "+c.stock:"")).slice(0,60);raw.price=c.price;$("for").textContent="For the "+c.name+". Before taxes, and a ballpark is fine.";keep();go(1)}).catch(()=>{});
 }</script></body></html>

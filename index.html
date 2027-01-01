@@ -91,7 +91,7 @@ input{display:block;width:100%;height:54px;margin-top:5px;padding:0 16px;border:
 <div class="step"><p class="eye">Your next car</p><h2 tabindex="-1">What are you driving next?</h2><p>Tap one to start. This form doesn't check your credit.</p>
 <div class="opts" data-pick="v"><button type="button" data-v="SUV"><svg aria-hidden="true"><use href="/cars.svg#suv"/></svg><span><b>SUV</b>Room for people and gear</span></button><button type="button" data-v="Sedan"><svg aria-hidden="true"><use href="/cars.svg#sedan"/></svg><span><b>Sedan</b>Easy to drive, easy on gas</span></button><button type="button" data-v="Truck"><svg aria-hidden="true"><use href="/cars.svg#truck"/></svg><span><b>Truck</b>For hauling, towing, or work</span></button><button type="button" data-v="Sports"><svg aria-hidden="true"><use href="/cars.svg#sports"/></svg><span><b>Sports car</b>Coupes and convertibles</span></button><button type="button" data-v=""><span><b>Not sure yet</b>That's okay. We can work with that.</span></button></div></div>
 <div class="step" hidden><p class="eye">Your income</p><h2 tabindex="-1">About what do you make a month?</h2><p id="for">Before taxes. A ballpark is fine.</p>
-<label class="money">Monthly income<input id="i" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="5,000"></label>
+<label class="money">Monthly income<input id="i" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="5,000"></label>
 <div class="calm"><b>Why we ask</b>Lenders compare your payment to your income. This helps us look in the right place.</div>
 <div class="row"><button type="button" class="skip" id="noinc">Skip this</button><button type="button" class="go" id="inc">Continue</button></div></div>
 <div class="step" hidden><p class="eye">Your credit</p><h2 tabindex="-1">Roughly where's your credit?</h2><p>A ballpark is all we need right now.</p>
@@ -150,8 +150,9 @@ document.body.classList.toggle("going",n>0);if(n===4)fit();scrollTo(0,0);steps[n
 $("f").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b||moving)return;const k=b.closest("[data-pick]").dataset.pick;raw[k]=b.dataset.v;steps[st].querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));if(k==="v"){raw.price=0;$("for").textContent="Before taxes. A ballpark is fine."}keep();
 // A short pause so the picked card shows before the next question.
 moving=true;setTimeout(()=>{moving=false;go(st+1)},160)});
-const digits=()=>$("i").value.replace(/\D/g,"").slice(0,6);
-$("i").addEventListener("input",()=>{const d=digits();$("i").value=d?Number(d).toLocaleString("en-US"):""});
+// Cents are dropped, so "5,000.00" stays 5,000.
+const digits=()=>$("i").value.split(".")[0].replace(/\D/g,"").slice(0,6);
+$("i").addEventListener("input",()=>{const d=digits(),c=$("i").value.match(/\.\d{0,2}/);$("i").value=d?Number(d).toLocaleString("en-US")+(c?c[0]:""):""});
 const income=()=>{raw.i=digits().replace(/^0+/,"");if(!raw.i){$("i").focus();return}keep();go(2)};
 $("inc").addEventListener("click",income);$("noinc").addEventListener("click",()=>{raw.i="";$("i").value="";keep();go(2)});$("fitgo").addEventListener("click",()=>go(CONTACT));
 if(raw.i)$("i").value=Number(raw.i).toLocaleString("en-US");
@@ -161,12 +162,13 @@ function go(n){history.pushState({n},"");show(n)}
 history.replaceState({n:0},"");
 addEventListener("popstate",e=>{const n=e.state?.n??0;if(done){if(n!==DONE)location.replace("/");return}show(n)});
 $("back").addEventListener("click",()=>history.back());
-async function send(){const r=await fetch("https://pipe.carfimax.com/api/public/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:raw.n,phone:raw.p,email:raw.e,website:raw.hp,vehicle:raw.v,price:raw.price,budget:raw.b,credit:raw.c,income:raw.i,consent:"2026-12-25"})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.")}
+async function send(){const r=await fetch("https://pipe.carfimax.com/api/public/lead",{method:"POST",signal:AbortSignal.timeout?.(20000),headers:{"content-type":"application/json"},body:JSON.stringify({name:raw.n,phone:raw.p,email:raw.e,website:raw.hp,vehicle:raw.v,price:raw.price,budget:raw.b,credit:raw.c,income:raw.i,consent:"2026-12-25"})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.")}
 $("f").addEventListener("submit",async e=>{e.preventDefault();if(st===1){income();return}if(st!==CONTACT)return;const bad=[...steps[CONTACT].querySelectorAll("[required]")].find(x=>!x.checkValidity());if(bad){bad.reportValidity();return}
-if(!/^1?[2-9]\d{9}$/.test($("p").value.replace(/\D/g,""))){$("err").textContent="Check the phone number. It needs 10 digits.";$("p").focus();return}
+if(!/^1?[2-9]\d{2}[2-9]\d{6}$/.test($("p").value.replace(/\D/g,""))){$("err").textContent="Check the phone number. It needs 10 digits.";$("p").focus();return}
+const em=$("e").value.trim();if(em.length>120||em.includes("..")||!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(em)){$("err").textContent="Check the email. It should look like name@example.com.";$("e").focus();return}
 ["p","e","hp"].forEach(k=>raw[k]=$(k).value.trim());raw.n=($("n").value.trim()+" "+$("l").value.trim()).trim();const b=$("next"),er=$("err");b.disabled=true;b.textContent="Sending...";er.textContent="";
-try{await send();document.querySelectorAll("#shop [data-for]").forEach(a=>a.hidden=!!raw.v&&!raw.price&&a.dataset.for!==raw.v);done=true;try{sessionStorage.removeItem(KEY)}catch{}go(DONE)}catch(x){er.textContent=x instanceof TypeError?"That didn't go through. Check your connection and try again.":x.message}b.disabled=false;b.textContent="See my options"});
+try{await send();document.querySelectorAll("#shop [data-for]").forEach(a=>a.hidden=!!raw.v&&!raw.price&&a.dataset.for!==raw.v);done=true;try{sessionStorage.removeItem(KEY)}catch{}go(DONE)}catch(x){er.textContent=x instanceof TypeError||x.name==="TimeoutError"?"That didn't go through. Check your connection and try again.":x.message}b.disabled=false;b.textContent="See my options"});
 // Came from a car on used.html: skip the first question and carry that car into the lead.
 const vin=new URLSearchParams(location.search).get("car");
-if(vin)fetch("/inventory.json").then(r=>r.json()).then(d=>{const c=d.cars.find(c=>c.id===vin);if(!c||st)return;raw.v=(c.name+(c.stock?" Stock "+c.stock:"")).slice(0,60);raw.price=c.price;$("for").textContent="For the "+c.name+". Before taxes, and a ballpark is fine.";keep();go(1)}).catch(()=>{});
+if(vin)fetch("/inventory.json").then(r=>r.json()).then(d=>{const c=Date.now()-Date.parse(d.updated)<48*36e5&&d.cars.find(c=>c.id===vin);if(!c||st)return;raw.v=(c.name+(c.stock?" Stock "+c.stock:"")).slice(0,60);raw.price=c.price;$("for").textContent="For the "+c.name+". Before taxes, and a ballpark is fine.";keep();go(1)}).catch(()=>{});
 }</script></body></html>

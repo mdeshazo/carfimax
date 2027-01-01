@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Used Car | CarFiMax</title>
-<meta name="description" content="See photos, price, miles, and store for this used car at Earnhardt Auto Centers in Arizona.">
+<meta name="description" content="See photos, price, and miles for this used car at Earnhardt Auto Centers in Arizona.">
 <meta name="robots" content="noindex,follow">
 <meta property="og:title" content="Used Car | CarFiMax">
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@ dl{margin:22px 0 0}dl div{display:grid;grid-template-columns:78px 1fr;gap:12px;p
 <noscript><p>Turn on JavaScript to see this car, or <a href="/used.html">go back to used cars</a>.</p></noscript>
 </main>
 <footer><div class="w">
-<p>Earnhardt Auto Centers, an Arizona dealer group, sells these cars. CarFiMax is a separate company and isn't part of Earnhardt. Prices and availability come from Earnhardt and can change, so call before you drive over. Ask the store about tax, title, registration, and fees.</p>
+<p>Earnhardt Auto Centers, an Arizona dealer group, sells these cars. CarFiMax is a separate company and isn't part of Earnhardt. Prices and availability come from Earnhardt and can change. Ask Earnhardt about tax, title, registration, and fees.</p>
 <p>CarFiMax is not a lender and does not make credit decisions. We may be paid when we connect you with a lender or finance partner. All financing is subject to credit approval and lender terms.</p>
 <p><a href="/">Get financing options</a><a href="/privacy.html">Privacy policy</a></p>
 </div></footer>
@@ -51,10 +51,10 @@ const gone=()=>{$("gone").hidden=false};
 // Came from the list? Go back to the same spot and filters.
 $("back").addEventListener("click",e=>{if(document.referrer.startsWith(location.origin+"/used.html")&&history.length>1){e.preventDefault();history.back()}});
 fetch("/inventory.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-const c=Date.now()-Date.parse(d.updated)<STALE&&d.cars.find(x=>x.id===id);if(!c)return gone();const s=d.stores[c.store];
+const c=Date.now()-Date.parse(d.updated)<STALE&&d.cars.find(x=>x.id===id);if(!c)return gone();
 document.title=c.name+" | CarFiMax";$("name").textContent=c.name;$("miles").textContent=c.miles?c.miles.toLocaleString("en-US")+" miles":"Ask for miles";$("price").textContent="$"+c.price.toLocaleString("en-US");$("go").href="/?car="+c.id;
 const n=c.more||0,srcs=[...(c.img?[c.img]:[]),...Array.from({length:n},(_,i)=>"/cars/"+c.id+"-"+(i+1)+".jpg")];
 $("pics").append(...srcs.map((u,i)=>{const im=document.createElement("img");im.src=u;im.alt=c.name+", photo "+(i+1)+" of "+srcs.length;if(!i)im.className="main";else im.loading="lazy";im.onerror=()=>im.remove();return im}));
-[["Store",c.store],["Address",s.address],["Hours",s.hours],["Stock",c.stock],["VIN",c.id]].forEach(([t,v])=>{if(!v)return;const x=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t;b.textContent=v;x.append(a,b);$("facts").append(x)});
+[["Stock",c.stock],["VIN",c.id]].forEach(([t,v])=>{if(!v)return;const x=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t;b.textContent=v;x.append(a,b);$("facts").append(x)});
 $("car").hidden=false}).catch(gone);
 }</script></body></html>

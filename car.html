@@ -20,7 +20,14 @@ main{padding-bottom:76px}
 #car{display:grid;gap:28px;align-items:start}
 #pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #pics img{display:block;width:100%;aspect-ratio:196/146;object-fit:cover;background:var(--line);border-radius:12px}
-#pics .main{grid-column:1/-1;aspect-ratio:394/241;border-radius:16px}
+#pics button{display:block;padding:0;border:0;border-radius:12px;background:none;cursor:zoom-in}
+#pics .main{grid-column:1/-1}#pics .main img{aspect-ratio:394/241;border-radius:16px}
+#big{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:#fff}
+#big[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#big img{place-self:center;width:min(100%,860px);height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}.bar p{margin:0;font-weight:700}
+.bar button{min-width:96px;min-height:48px;padding:0 20px;border:1.5px solid #ffffff59;border-radius:999px;background:none;color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.bar button:hover{background:#ffffff1f}#big button:focus-visible{outline-color:#fff}
 .info{padding:24px;background:var(--band);border:1.5px solid var(--line);border-radius:22px}
 .info h1{margin-bottom:8px;font-size:clamp(28px,3vw,36px);line-height:1.12}
 .info p{margin:0}.info .price{margin:4px 0;color:var(--ink);font-weight:800;font-size:36px;line-height:1.15;letter-spacing:-.03em}
@@ -39,6 +46,7 @@ dl{margin:22px 0 0}dl div{display:grid;grid-template-columns:78px 1fr;gap:12px;p
 <dl id="facts"></dl></div></div>
 <noscript><p>Turn on JavaScript to see this car, or <a href="/used.html">go back to used cars</a>.</p></noscript>
 </main>
+<dialog id="big" aria-label="Car photos"><div class="bar"><p id="at" role="status"></p><button type="button" id="shut">Close</button></div><img id="bigimg" alt=""><div class="bar"><button type="button" id="prev">Back</button><button type="button" id="nxt">Next</button></div></dialog>
 <footer><div class="w">
 <p>Earnhardt Auto Centers, an Arizona dealer group, sells these cars. CarFiMax is a separate company and isn't part of Earnhardt. Prices and availability come from Earnhardt and can change. Ask Earnhardt about tax, title, registration, and fees.</p>
 <p>CarFiMax is not a lender and does not make credit decisions. We may be paid when we connect you with a lender or finance partner. All financing is subject to credit approval and lender terms.</p>
@@ -50,11 +58,19 @@ const $=id=>document.getElementById(id),STALE=48*36e5,id=new URLSearchParams(loc
 const gone=()=>{$("gone").hidden=false};
 // Came from the list? Go back to the same spot and filters.
 $("back").addEventListener("click",e=>{if(document.referrer.startsWith(location.origin+"/used.html")&&history.length>1){e.preventDefault();history.back()}});
+// Tap a photo to see it big. Arrows, keys, and swipes flip through.
+let at=0;const all=()=>[...$("pics").children],turn=n=>{const l=all();at=(n+l.length)%l.length;const im=l[at].firstChild;$("bigimg").src=im.src;$("bigimg").alt=im.alt;$("at").textContent=(at+1)+" of "+l.length};
+const open=b=>{turn(all().indexOf(b));$("big").showModal();document.documentElement.style.overflow="hidden"};
+$("prev").onclick=()=>turn(at-1);$("nxt").onclick=()=>turn(at+1);$("shut").onclick=()=>$("big").close();
+$("big").addEventListener("close",()=>{document.documentElement.style.overflow="";all()[at]?.focus()});
+$("big").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")turn(at-1);if(e.key==="ArrowRight")turn(at+1)});
+let x0=null;$("bigimg").addEventListener("touchstart",e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+$("bigimg").addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)turn(at+(dx<0?1:-1))});
 fetch("/inventory.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
 const c=Date.now()-Date.parse(d.updated)<STALE&&d.cars.find(x=>x.id===id);if(!c)return gone();
 document.title=c.name+" | CarFiMax";$("name").textContent=c.name;$("miles").textContent=c.miles?c.miles.toLocaleString("en-US")+" miles":"Ask for miles";$("price").textContent="$"+c.price.toLocaleString("en-US");$("go").href="/?car="+c.id;
 const n=c.more||0,srcs=[...(c.img?[c.img]:[]),...Array.from({length:n},(_,i)=>"/cars/"+c.id+"-"+(i+1)+".jpg")];
-$("pics").append(...srcs.map((u,i)=>{const im=document.createElement("img");im.src=u;im.alt=c.name+", photo "+(i+1)+" of "+srcs.length;if(!i)im.className="main";else im.loading="lazy";im.onerror=()=>im.remove();return im}));
+$("pics").append(...srcs.map((u,i)=>{const b=document.createElement("button"),im=document.createElement("img");b.type="button";im.src=u;im.alt=c.name+", photo "+(i+1)+" of "+srcs.length;b.setAttribute("aria-label","Make photo "+(i+1)+" of "+srcs.length+" bigger");if(!i)b.className="main";else im.loading="lazy";im.onerror=()=>b.remove();b.onclick=()=>open(b);b.append(im);return b}));
 [["Stock",c.stock],["VIN",c.id]].forEach(([t,v])=>{if(!v)return;const x=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t;b.textContent=v;x.append(a,b);$("facts").append(x)});
 $("car").hidden=false}).catch(gone);
 }</script></body></html>

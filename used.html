@@ -26,6 +26,7 @@ main{margin-top:-64px;padding-bottom:76px}#list{padding:20px;background:var(--pa
 label{font-weight:700;color:var(--ink);font-size:15px}
 select{display:block;width:100%;height:52px;margin-top:4px;padding:0 12px;border:1.5px solid var(--mid);border-radius:12px;background:#fff;color:var(--ink);font:400 17px "Plus Jakarta Sans",system-ui,sans-serif}
 #n{margin:0 0 16px;font-weight:700;color:var(--ink)}
+#n{margin-bottom:4px}.fees{margin:0 0 16px;font-size:15px}
 #cars{display:grid;gap:18px;margin:0;padding:0;list-style:none}
 #cars li{display:flex;flex-direction:column;background:var(--band);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
 #cars img,.noimg{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
@@ -60,6 +61,7 @@ select{display:block;width:100%;height:52px;margin-top:4px;padding:0 12px;border
 <label>Sort by<select id="sort"><option value="price">Lowest price</option><option value="miles">Lowest miles</option><option value="year">Newest</option></select></label>
 </div>
 <p id="n" role="status"></p>
+<p class="fees">Prices include Earnhardt's $699 doc fee. Tax, title, and license are extra.</p>
 <ul id="cars"></ul>
 <button type="button" class="go" id="more" hidden>Show more cars</button>
 </div>

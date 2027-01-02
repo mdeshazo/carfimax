@@ -12,7 +12,7 @@ The last screen shows three cars like the one they picked from `inventory.json`.
 
 `used.html` links to Earnhardt's live used lists. The moment `inventory.json` holds a fresh list of cars, the page shows those cars instead, with filters and a button that carries the car and price into the lead.
 
-Each car opens `car.html?id=VIN` with its photos and price. Store names, addresses, and hours stay in `inventory.json` but are off the pages, at Myke's request on January 1, 2027. A.R.S. 28-4415 covers what a specific car ad must show, so check it before changing this. The big photo is `cars/VIN.jpg`. The extras are `cars/VIN-1.jpg` and up, and the car's `more` number in `inventory.json` says how many. Don't post photos of car keys: a clear one can be used to copy the key.
+Each car opens `car.html?id=VIN` with its photos and price. Store names, addresses, and hours stay in `inventory.json` but are off the pages, at Myke's request on January 1, 2027. A.R.S. 28-4415 covers what a specific car ad must show, so check it before changing this. The big photo is `cars/VIN.jpg`. The extras are `cars/VIN-1.jpg` and up, and the car's `more` number in `inventory.json` says how many. `car.html` hides extras under 600 pixels wide because they look blurry, so load full size files. Don't post photos of car keys: a clear one can be used to copy the key.
 
 To turn the cars on:
 
